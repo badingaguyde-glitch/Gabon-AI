@@ -1,0 +1,18 @@
+# ==============================================================================
+# Dépendances du système RAG — GabonLLM
+# ==============================================================================
+# L'index lexical BM25 (rag/build_index.py --dry-run) ne demande RIEN de plus
+# que la bibliothèque standard : il se construit et s'interroge sans ces paquets.
+# Ceux-ci ne sont nécessaires que pour l'index vectoriel dense.
+# ==============================================================================
+
+chromadb>=0.5.0               # base vectorielle persistante
+sentence-transformers>=3.0.0  # encodage des passages et des requêtes
+torch>=2.3.0                  # backend de sentence-transformers
+
+# Le modèle d'embedding est téléchargé au premier lancement :
+#   BAAI/bge-m3                        ~2,2 Go  (défaut, multilingue fr/en/tr)
+#   intfloat/multilingual-e5-base      ~1,1 Go  (repli plus léger)
+#
+# Choisir le repli si la RAM est limitée :
+#   python rag/build_index.py --embedding-model intfloat/multilingual-e5-base

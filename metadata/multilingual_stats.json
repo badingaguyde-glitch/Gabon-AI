@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-17",
+  "random_seed": 42,
+  "total_examples": 584,
+  "languages": {
+    "en": 287,
+    "tr": 265,
+    "fr": 32
+  },
+  "task_types": {
+    "profil_biodiversite": 170,
+    "taxonomie_espece": 84,
+    "analyse_tendance": 61,
+    "valeur_indicateur": 59,
+    "traduction_fr_tr": 58,
+    "traduction_fr_en": 56,
+    "structure_legale": 18,
+    "analyse_article_loi": 18,
+    "traduction_tr_fr": 16,
+    "traduction_en_fr": 16,
+    "bilgi_yetersizligi": 16,
+    "explication_synthese": 12
+  },
+  "distinct_group_keys": 294
+}

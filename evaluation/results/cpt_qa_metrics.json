@@ -1,0 +1,334 @@
+{
+  "overall": {
+    "n": 239,
+    "exact_match": 0.0,
+    "numeric_accuracy": 0.4950501666641246,
+    "entity_accuracy": 0.6349243435692034,
+    "rouge_l": 0.2756824926628619,
+    "bleu": 0.16108841418853642,
+    "chrf": 0.3322582132766234,
+    "prediction_empty": 0.0
+  },
+  "by_task_type": {
+    "valeur_indicateur": {
+      "n": 71,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.5950704225352113,
+      "entity_accuracy": 0.9683098591549296,
+      "rouge_l": 0.43880360407210955,
+      "bleu": 0.30117192638670726,
+      "chrf": 0.47452694741441465,
+      "prediction_empty": 0.0
+    },
+    "analyse_article_loi": {
+      "n": 64,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.762827008947365,
+      "entity_accuracy": 0.94296875,
+      "rouge_l": 0.21293855301523013,
+      "bleu": 0.0878865772506577,
+      "chrf": 0.2892048899254857,
+      "prediction_empty": 0.0
+    },
+    "attribution_juridique": {
+      "n": 44,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.058982683982683984,
+      "entity_accuracy": 0.03409090909090909,
+      "rouge_l": 0.1284359645545682,
+      "bleu": 0.034339667849270034,
+      "chrf": 0.16295643916100716,
+      "prediction_empty": 0.0
+    },
+    "situation_recente": {
+      "n": 12,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.4861111111111111,
+      "entity_accuracy": 0.0,
+      "rouge_l": 0.3919424589436402,
+      "bleu": 0.37795873048266215,
+      "chrf": 0.5199489794622439,
+      "prediction_empty": 0.0
+    },
+    "analyse_tendance": {
+      "n": 10,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.515552137920559,
+      "entity_accuracy": 0.5273809523809524,
+      "rouge_l": 0.2692167758754181,
+      "bleu": 0.12780858817373922,
+      "chrf": 0.3298320206371902,
+      "prediction_empty": 0.0
+    },
+    "profil_biodiversite": {
+      "n": 9,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.0,
+      "entity_accuracy": 0.0,
+      "rouge_l": 0.1391526397157816,
+      "bleu": 0.05537319618032213,
+      "chrf": 0.25443272233774833,
+      "prediction_empty": 0.0
+    },
+    "definition_concept": {
+      "n": 7,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.42857142857142855,
+      "entity_accuracy": 0.0,
+      "rouge_l": 0.1140918368628235,
+      "bleu": 0.06357824807186693,
+      "chrf": 0.2117889207992532,
+      "prediction_empty": 0.0
+    },
+    "traduction_fr_tr": {
+      "n": 5,
+      "exact_match": 0.0,
+      "numeric_accuracy": null,
+      "entity_accuracy": null,
+      "rouge_l": 0.0612205283814453,
+      "bleu": 0.03173309224610523,
+      "chrf": 0.09308311751271212,
+      "prediction_empty": 0.0
+    },
+    "taxonomie_espece": {
+      "n": 5,
+      "exact_match": 0.0,
+      "numeric_accuracy": null,
+      "entity_accuracy": null,
+      "rouge_l": 0.35281164967276196,
+      "bleu": 0.20923001196923066,
+      "chrf": 0.3907891073411681,
+      "prediction_empty": 0.0
+    },
+    "explication_synthese": {
+      "n": 5,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.0,
+      "entity_accuracy": 0.0,
+      "rouge_l": 0.05875303286599872,
+      "bleu": 0.009345816354667191,
+      "chrf": 0.13523860771373275,
+      "prediction_empty": 0.0
+    },
+    "traduction_fr_en": {
+      "n": 3,
+      "exact_match": 0.0,
+      "numeric_accuracy": null,
+      "entity_accuracy": null,
+      "rouge_l": 0.6666666666666666,
+      "bleu": 0.3175400609849672,
+      "chrf": 0.6687324306389546,
+      "prediction_empty": 0.0
+    },
+    "traduction_en_fr": {
+      "n": 2,
+      "exact_match": 0.0,
+      "numeric_accuracy": null,
+      "entity_accuracy": null,
+      "rouge_l": 0.7100467289719626,
+      "bleu": 0.45092955857969397,
+      "chrf": 0.6174794047344419,
+      "prediction_empty": 0.0
+    },
+    "traduction_tr_fr": {
+      "n": 2,
+      "exact_match": 0.0,
+      "numeric_accuracy": null,
+      "entity_accuracy": null,
+      "rouge_l": 0.11164831491193247,
+      "bleu": 0.05910841778720061,
+      "chrf": 0.19613412879850683,
+      "prediction_empty": 0.0
+    }
+  },
+  "by_language": {
+    "fr": {
+      "n": 202,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.5096827661321713,
+      "entity_accuracy": 0.645827067669173,
+      "rouge_l": 0.2734647526504411,
+      "bleu": 0.15814960305426323,
+      "chrf": 0.33063686853540414,
+      "prediction_empty": 0.0
+    },
+    "en": {
+      "n": 26,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.3800505050505051,
+      "entity_accuracy": 0.6208333333333333,
+      "rouge_l": 0.3717974287044189,
+      "bleu": 0.2349119786382348,
+      "chrf": 0.4154303332670301,
+      "prediction_empty": 0.0
+    },
+    "tr": {
+      "n": 11,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.375,
+      "entity_accuracy": 0.1875,
+      "rouge_l": 0.08922750588363565,
+      "bleu": 0.040563611773174885,
+      "chrf": 0.16544335127441637,
+      "prediction_empty": 0.0
+    }
+  },
+  "by_category": {
+    "droit": {
+      "n": 108,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.4760756172950875,
+      "entity_accuracy": 0.5726851851851852,
+      "rouge_l": 0.17851157253125674,
+      "bleu": 0.06607116971675901,
+      "chrf": 0.23777033591032776,
+      "prediction_empty": 0.0
+    },
+    "economie": {
+      "n": 34,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.4803779421004301,
+      "entity_accuracy": 0.7662337662337662,
+      "rouge_l": 0.36877179391949577,
+      "bleu": 0.26153452671786664,
+      "chrf": 0.4260013784684729,
+      "prediction_empty": 0.0
+    },
+    "administration": {
+      "n": 20,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.49561403508771934,
+      "entity_accuracy": 0.8253968253968255,
+      "rouge_l": 0.3328183821613582,
+      "bleu": 0.1890832182542298,
+      "chrf": 0.3663693973070459,
+      "prediction_empty": 0.0
+    },
+    "biodiversite": {
+      "n": 17,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.0,
+      "entity_accuracy": 0.0,
+      "rouge_l": 0.18445619285769715,
+      "bleu": 0.09266508964180341,
+      "chrf": 0.2671306546486407,
+      "prediction_empty": 0.0
+    },
+    "social": {
+      "n": 12,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.6868686868686869,
+      "entity_accuracy": 0.8636363636363636,
+      "rouge_l": 0.4041343765175633,
+      "bleu": 0.3124626151156622,
+      "chrf": 0.49141962928839034,
+      "prediction_empty": 0.0
+    },
+    "sante": {
+      "n": 9,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.6335978835978836,
+      "entity_accuracy": 0.7777777777777778,
+      "rouge_l": 0.4481013018012876,
+      "bleu": 0.2849854085819919,
+      "chrf": 0.44164797115473753,
+      "prediction_empty": 0.0
+    },
+    "education": {
+      "n": 8,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.46875,
+      "entity_accuracy": 0.75,
+      "rouge_l": 0.46504343682259636,
+      "bleu": 0.3198840556613685,
+      "chrf": 0.48107620892162795,
+      "prediction_empty": 0.0
+    },
+    "demographie": {
+      "n": 7,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.6428571428571429,
+      "entity_accuracy": 0.8333333333333334,
+      "rouge_l": 0.3962237884868502,
+      "bleu": 0.2664048284077288,
+      "chrf": 0.4188388347305151,
+      "prediction_empty": 0.0
+    },
+    "environnement": {
+      "n": 7,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.7891156462585034,
+      "entity_accuracy": 0.8979591836734694,
+      "rouge_l": 0.4301980736275762,
+      "bleu": 0.2769165969900421,
+      "chrf": 0.45621279120933433,
+      "prediction_empty": 0.0
+    },
+    "general": {
+      "n": 7,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.5952380952380952,
+      "entity_accuracy": 0.7142857142857143,
+      "rouge_l": 0.37904488273018455,
+      "bleu": 0.28694001564477795,
+      "chrf": 0.4577689056998757,
+      "prediction_empty": 0.0
+    },
+    "energie_mines": {
+      "n": 4,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.625,
+      "entity_accuracy": 0.75,
+      "rouge_l": 0.3753515683277988,
+      "bleu": 0.29361913148219726,
+      "chrf": 0.5309809996553159,
+      "prediction_empty": 0.0
+    },
+    "infrastructures_transport": {
+      "n": 2,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.5,
+      "entity_accuracy": 0.5,
+      "rouge_l": 0.43523798706089767,
+      "bleu": 0.3250902350366529,
+      "chrf": 0.5133013710667587,
+      "prediction_empty": 0.0
+    },
+    "agriculture": {
+      "n": 2,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.5,
+      "entity_accuracy": 0.5,
+      "rouge_l": 0.35329242741694106,
+      "bleu": 0.28884581684618044,
+      "chrf": 0.43494246421659555,
+      "prediction_empty": 0.0
+    },
+    "culture_tourisme": {
+      "n": 1,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.0,
+      "entity_accuracy": 0.0,
+      "rouge_l": 0.13561351004702865,
+      "bleu": 0.0276286342404119,
+      "chrf": 0.27594448329474536,
+      "prediction_empty": 0.0
+    },
+    "histoire": {
+      "n": 1,
+      "exact_match": 0.0,
+      "numeric_accuracy": 0.0,
+      "entity_accuracy": 0.0,
+      "rouge_l": 0.023282442748091603,
+      "bleu": 9.097975340495969e-09,
+      "chrf": 0.0312839145145756,
+      "prediction_empty": 0.0
+    }
+  },
+  "test_file": "training/data/sft_test.jsonl",
+  "evaluation": "qa_metrics",
+  "label": "cpt",
+  "model": "/kaggle/input/notebooks/alainjospindushime/gabonllm-cpt/merged_16bit",
+  "generated_at": "2026-12-18T09:42:32",
+  "gpu": "Tesla T4"
+}

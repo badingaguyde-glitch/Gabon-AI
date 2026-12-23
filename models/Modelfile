@@ -1,0 +1,38 @@
+# Modelfile Ollama pour GabonLLM-3B-Instruct-v1
+# Le 3B est un choix materiel : le poste de soutenance a 7,9 Go de RAM sans GPU.
+# Place ce fichier a cote du .gguf exporte par training/03_sft_qwen25_colab.ipynb
+#
+#   ollama create gabonllm -f Modelfile
+#   ollama run gabonllm "Quel est le statut UICN du mandrill ?"
+
+FROM ./GabonLLM-3B-Instruct-v1.Q4_K_M.gguf
+
+# Gabarit ChatML officiel de Qwen2.5 - doit correspondre exactement a celui
+# utilise pendant le SFT, sinon le modele ne repond pas correctement.
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ .Response }}<|im_end|>
+"""
+
+SYSTEM """Tu es GabonLLM, un assistant specialise sur la Republique Gabonaise : biodiversite afrotropicale, droit de l'environnement, indicateurs socio-economiques et histoire nationale. Tu reponds dans la langue demandee par l'utilisateur (francais, anglais ou turc) et tu cites tes sources. Si une information ne figure pas dans ton domaine, tu le dis clairement au lieu d'inventer."""
+
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096
+PARAMETER num_predict 512
+
+# Penalite de repetition. L'evaluation a mesure 15,5 % de reponses degenerees
+# (une boucle du type "_Parms_Parms_Parms..." apres la bonne reponse), contre
+# 0,4 % pour le modele de reference. Cause : surapprentissage du SFT. Cette
+# penalite ne corrige pas la cause, elle en limite l'effet visible en demo.
+PARAMETER repeat_penalty 1.1
+
+# Les deux jetons d'arret. Le modele descend de Qwen2.5-3B Base, dont l'eos est
+# <|endoftext|> ; le SFT lui a appris <|im_end|>. Le GGUF declare desormais le
+# bon eos, mais ces garde-fous restent utiles.
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|endoftext|>"

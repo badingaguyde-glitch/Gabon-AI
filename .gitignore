@@ -45,3 +45,38 @@ data/Données-scientifiques/Gabon_species.pdf
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# ==============================================================================
+# Artefacts regenerables des phases finales
+# ==============================================================================
+# Tous ces fichiers se reconstruisent a l'identique (RANDOM_SEED=42) avec :
+#   python build_vize_artifacts.py
+#   python training/00_build_multilingual_sft.py
+#   python training/01_prepare_training_data.py
+#   python rag/build_index.py
+# Les versionner alourdirait le depot de ~45 Mo sans benefice.
+
+# Index RAG (bm25.pkl ~23 Mo, chroma/ plusieurs centaines de Mo)
+rag/index/chroma/
+rag/index/bm25.pkl
+
+# Jeux prets a l'entrainement (~24 Mo) - le rapport d'etancheite est conserve
+training/data/*.jsonl
+
+# Resultats d'evaluation bruts (les JSON de metriques sont conserves)
+evaluation/results/*_predictions.jsonl
+
+# Poids de modeles - ne doivent jamais entrer dans Git
+models/*.gguf
+models/*.safetensors
+models/*.bin
+*.pt
+*.pth
+
+# Caches
+.pytest_cache/
+.ruff_cache/
+
+# Artefacts de build Kaggle (regeneres par run.py)
+kaggle_run/build/
+kaggle_run/.username

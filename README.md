@@ -49,10 +49,12 @@ Bitirme-Projesi/
 │   ├── extracted/                # Dokümanlardan çıkarılmış ham metinler
 │   ├── cleaned/                  # Temizlenmiş ve normalleştirilmiş metinler
 │   ├── final/                    # Eğitime hazır nihai veri setleri
-│   │   ├── train.jsonl           # Domain Corpus v1.0 %90 eğitim kümesi (1.920 doküman)
-│   │   ├── validation.jsonl      # Domain Corpus v1.0 %5 doğrulama kümesi (106 doküman)
-│   │   ├── test.jsonl            # Domain Corpus v1.0 %5 test kümesi (108 doküman)
-│   │   └── instruction_v1.0.jsonl# Instruction Dataset v1.0 tamamı (4.348 örnek)
+│   │   ├── train.jsonl           # Domain Corpus v1.0 %90 eğitim kümesi (1.919 segment / 1.265 doküman)
+│   │   ├── validation.jsonl      # Domain Corpus v1.0 %5 doğrulama kümesi (107 segment / 34 doküman)
+│   │   ├── test.jsonl            # Domain Corpus v1.0 %5 test kümesi (107 segment / 53 doküman)
+│   │   ├── instruction_v1.0.jsonl# Instruction Dataset v1.0 — Fransızca (4.348 örnek)
+│   │   ├── instruction_multilingual_v1.1.jsonl # EN/TR çok dilli genişletme (584 örnek)
+│   │   └── instruction_v1.1.jsonl# Birleştirilmiş nihai set (4.932 örnek)
 │   └── sources.csv               # 8 kurumsal kaynağın detaylı envanteri
 ├── scripts/                      # Adım adım çalıştırılabilir modüler pipeline kodları
 │   ├── 01_download.py            # Kaynak doğrulama ve SHA-256 kayıt kontrolü
@@ -75,12 +77,46 @@ Bitirme-Projesi/
 │   ├── source_registry.json      # Tüm kaynakların SHA-256 kayıt kütüğü
 │   ├── entity_registry.json      # Kararlı tür kimlikleri kayıt kütüğü
 │   ├── change_log.jsonl          # Artımlı değişikliklerin denetim günlüğü
-│   └── conflicts.json            # Çözümlenen bilimsel veri uyuşmazlıkları
+│   ├── conflicts.json            # Çözümlenen bilimsel veri uyuşmazlıkları
+│   ├── split_manifest.json       # Ayrım ve sızıntı denetimi kanıtı
+│   ├── instruction_stats.json    # Instruction Dataset dağılımları
+│   └── multilingual_stats.json   # Çok dilli genişletme dağılımları
+│
+│   ───── FİNAL DÖNEMİ ─────
+├── training/                     # Model eğitimi (CPT + SFT)
+│   ├── 00_build_multilingual_sft.py  # EN/TR çok dilli örnek üretimi
+│   ├── 01_prepare_training_data.py   # Sızıntısız train/val/test ayrımı
+│   ├── 02_cpt_qwen25_colab.ipynb     # Continued Pretraining defteri
+│   ├── 03_sft_qwen25_colab.ipynb     # Supervised Fine-Tuning defteri
+│   ├── requirements-training.txt     # GPU ortamı bağımlılıkları
+│   └── data/                         # Eğitime hazır dosyalar + leakage_report.json
+├── evaluation/                   # Bilimsel karşılaştırmalı değerlendirme
+│   ├── inference.py              # Tek tip çıkarım bağlayıcısı (hf/ollama/openai)
+│   ├── metrics.py                # ROUGE-L, BLEU, chrF++, sayısal/varlık doğruluğu
+│   ├── eval_perplexity.py        # CPT öncesi/sonrası alan perplexitesi
+│   ├── eval_qa_metrics.py        # Olgusal doğruluk (soru-cevap)
+│   ├── eval_safety_and_ood.py    # Alan dışı ret vs halüsinasyon
+│   ├── eval_translation.py       # Çeviri kalitesi ve dil uyumu
+│   └── run_all_evaluations.py    # Orkestrasyon + Türkçe jüri raporu
+├── rag/                          # Erişim artırılmış üretim
+│   ├── build_index.py            # ChromaDB + BM25 indeksleme
+│   ├── retriever.py              # Hibrit arama (RRF füzyonu) + kaynak gösterimi
+│   └── index/                    # Üretilen indeksler
+├── app/                          # Servis katmanı
+│   ├── api/main.py               # FastAPI REST servisi
+│   └── ui/index.html             # Web arayüzü (RAG anahtarı + dil seçimi)
+├── kaggle_run/                   # Eğitimi komut satırından yönetme
+│   ├── run.py                    # Dataset + kernel gönderimi, izleme, indirme
+│   └── scripts/                  # Kaggle'da çalışan betikler (CPT / SFT / eval)
+├── models/Modelfile              # Ollama tanımı (GGUF Q4_K_M)
+├── Dockerfile                    # API + RAG imajı
+├── docker-compose.yml            # ollama + api + indexer yığını
+│
 ├── config.yaml                   # Parametre, eşik ve yolların merkezi yapılandırması
-├── requirements.txt              # Sürüm sabitlenmiş Python kütüphaneleri
+├── requirements.txt              # Veri boru hattı bağımlılıkları (hafif)
 ├── experiments.md                # Teknik kararların tarihli deney günlüğü
 ├── DATASET_CARD.md               # Domain Corpus v1.0 resmi veri kartı
-├── INSTRUCTION_CARD.md           # Instruction Dataset v1.0 resmi veri kartı
+├── INSTRUCTION_CARD.md           # Instruction Dataset resmi veri kartı
 └── README.md                     # Bu özet doküman
 ```
 
@@ -99,12 +135,14 @@ Bitirme-Projesi/
 | **Filtering ve temizleme sonrası** | 2.219 doküman |
 | **Exact duplicate (SHA-256)** | 38 doküman |
 | **Near duplicate (Jaccard $\ge 0.85$)** | 47 doküman |
-| **Final doküman sayısı (Domain Corpus v1.0)** | **2.134 doküman** |
+| **Final segment sayısı (Domain Corpus v1.0)** | **2.133 segment** |
+| **Özgün doküman sayısı (`document_id`)** | **1.352 doküman** |
 | **Toplam kelime sayısı** | **1.009.778 kelime** |
-| **Toplam karakter sayısı** | **12.907.476 karakter** |
-| **Toplam token sayısı (Qwen 2.5 Tokenizer)** | **3.395.898 token** |
-| **Fransızca içerik oranı** | **%94,7** |
-| **İngilizce içerik oranı (Uluslararası terminoloji)** | **%5,3** |
+| **Toplam karakter sayısı** | **6.449.341 karakter** |
+| **Toplam token sayısı (Qwen 2.5 Tokenizer, tahmini)** | **1.695.929 token** |
+| **Fransızca içerik oranı (token ağırlıklı)** | **%75,2** |
+| **İngilizce içerik oranı (Dünya Bankası gösterge tanımları)** | **%23,5** |
+| **Karma (FR+EN) içerik oranı** | **%1,3** |
 | **Manuel kontrol örneği (Corpus)** | 200 doküman |
 | **Manuel kalite başarısı (Corpus)** | **%97,5** |
 | **Instruction örneği (Instruction Dataset v1.0)** | **4.348 örnek** |
@@ -189,15 +227,97 @@ python pipeline.py --input-dir data --output-dir .
 
 ---
 
-## 🔮 7. Vizeden Sonra Ne Olacak? (Final Dönemi Yol Haritası)
+## 🔮 7. Final Dönemi — Mimari ve Durum
 
-1. **Continued Pretraining (CPT / DAPT)**: Açık kaynaklı temel bir base model (örn. `Qwen2.5-7B-Base`), `data/final/train.jsonl` üzerindeki 3,4 milyon token ile alana uyarlanacak.
-2. **Supervised Fine-Tuning (SFT)**: CPT aşamasından çıkan modele `data/final/instruction_v1.0.jsonl` kullanılarak LoRA / QLoRA ile soru-cevap davranışı kazandırılacak.
-3. **Bilimsel Karşılaştırma**: Üç sistem yan yana test edilecek:
-   - Hazır genel amaçlı model.
-   - Sadece CPT yapılmış model.
-   - CPT + SFT yapılmış alana özel model.
-4. **Uygulama Katmanları**: RAG (vektör arama), ChromaDB vektör veri tabanı, FastAPI REST servisleri ve web arayüzü entegrasyonu tamamlanacak.
+Final dönemine ait tüm kod iskeleti hazırdır. Model eğitimi GPU gerektirdiği için
+Google Colab üzerinde çalıştırılır; geri kalan her şey yerel olarak çalışır ve test
+edilmiştir.
+
+| Aşama | Klasör | Durum |
+| :--- | :--- | :--- |
+| Veri hazırlama, sızıntı denetimi, çok dilli genişletme | `training/` | ✅ Tamamlandı, çalıştırıldı |
+| CPT (Continued Pretraining) — Colab defteri | `training/02_cpt_qwen25_colab.ipynb` | ✅ Hazır (yöntem belgesi) |
+| SFT (Supervised Fine-Tuning) — Colab defteri | `training/03_sft_qwen25_colab.ipynb` | ✅ Hazır (yöntem belgesi) |
+| Kaggle ile otomatik eğitim ve değerlendirme | `kaggle_run/` | ✅ Çalışır — eğitim yürütülüyor |
+| Bilimsel değerlendirme (4 metrik ailesi) | `evaluation/` | ✅ Kod hazır ve testli, sonuç bekliyor |
+| RAG — hibrit arama + ChromaDB | `rag/` | ✅ BM25 indeksi kurulu, vektör indeksi hazır |
+| REST API + web arayüzü | `app/` | ✅ Çalışır durumda |
+| Docker ile dağıtım | `Dockerfile`, `docker-compose.yml` | ✅ Hazır |
+
+### Çalıştırma sırası
+
+```bash
+# 1. Veri setlerini üret ve sızıntıyı denetle
+python build_vize_artifacts.py
+python scripts/06_split.py
+python training/00_build_multilingual_sft.py
+python training/01_prepare_training_data.py
+
+# 2. Modeli eğit ve değerlendir (Kaggle, GPU — tamamı komut satırından)
+python kaggle_run/run.py check --username <kaggle_pseudo>
+python kaggle_run/run.py all     # dataset -> CPT -> SFT -> GGUF -> degerlendirme
+
+#    Alternatif, elle: training/02_cpt_qwen25_colab.ipynb ve 03_sft_... (Colab)
+
+# 3. Raporu üret
+python kaggle_run/run.py fetch eval
+copy kaggle_run/build/eval_output/results/*.json evaluation/results/
+python evaluation/run_all_evaluations.py --report
+
+# 4. RAG indeksini kur ve servisi ayağa kaldır
+python rag/build_index.py
+docker compose up -d        # http://localhost:8000
+```
+
+### Karşılaştırılacak sistemler
+
+1. Hazır genel amaçlı model (`Qwen2.5-3B-Instruct`)
+2. Sadece CPT yapılmış model (`GabonLLM-3B-CPT`)
+3. CPT + SFT yapılmış alana özel model (`GabonLLM-3B-Instruct-v1`)
+4. CPT + SFT + RAG (tam sistem)
+
+> **Neden 3B ve 7B değil?** Savunma makinesi 7,9 GB RAM'e sahip ve GPU'suz.
+> 7B bir modelin `Q4_K_M` sürümü ~4,4 GB tutar ve bu makinede takas belleğine
+> düşer; 3B ~2,0 GB ile rahat çalışır. Projenin iddiası CPT/SFT/RAG
+> aşamalarının ayrı ayrı katkısını ölçmektir ve temel modelin boyutu bu iddiayı
+> değiştirmez. Ayrıntı: `experiments.md`, 17.12.2026 kaydı.
+
+Sonuçlar `reports/final_evaluation_report.md` dosyasında toplanır.
+
+---
+
+## ⚠️ 8. Veri Düzeltme Kaydı (2026-12-17)
+
+Final dönemi başında yapılan denetimde, Vize teslimindeki `data/final/` dosyalarını
+etkileyen iki ciddi hata tespit edilmiş ve düzeltilmiştir. Bu bölüm, akademik
+şeffaflık gereği bilerek korunmaktadır.
+
+**Hata 1 — Kodlama bozulması.** `build_vize_artifacts.py` içindeki `fix_mojibake()`
+fonksiyonunun değiştirme sözlüğünde anahtarlardan biri boş diziydi (`"": "à"`).
+Python'da `"abc".replace("", "x")` sonucu `"xaxbxcx"` olduğundan, bu tek satır her
+karakterin önüne bir `à` eklemiş ve `data/final/` içeriğinin tamamını (2.134 segment
+ile 4.348 talimat örneğinin 4.244'ü) okunamaz hale getirmiştir. Aynı sözlükteki
+`"?" -> "À"`, `"fort" -> "forêt"` ve `"Ministre" -> "Ministère"` kuralları da
+sağlam metinleri bozuyordu. Kaynak dosyaların (`datasets/pretraining_corpus.jsonl`,
+`datasets/sft_chat.jsonl`) geçerli UTF-8 olduğu ve hiçbir mojibake içermediği
+denetimle saptanmıştır; agresif temizleme hem gereksiz hem zararlıydı. Fonksiyon,
+yalnızca kanıtlanmış bozulmayı onaran muhafazakâr `clean_text()` ile değiştirilmiştir.
+
+*Sonuç:* karakter ve token sayıları tam iki katına çıkmıştı. Gerçek değerler
+**6.449.341 karakter** ve **1.695.929 token**'dır (önceden 12.907.476 ve 3.395.898
+olarak bildirilmişti). Bu rapordaki tüm sayılar düzeltilmiştir.
+
+**Hata 2 — Kümeler arası veri sızıntısı.** Ayrım, satır listesi karıştırılarak
+yapılıyordu. Oysa kaynak derlemde uzun dokümanlar birden çok satıra bölünmüş ve bu
+satırlar aynı `document_id` değerini paylaşıyordu. Ölçülen sızıntı: train ile test
+arasında 19, train ile validation arasında 19, validation ile test arasında 12 ortak
+`document_id`. Ayrım artık **grup düzeyinde** yapılmaktadır ve `scripts/06_split.py`
+her çalıştırmada sızıntıyı denetleyip bulursa hata kodu döndürür. Güncel durum:
+üç kesişim de **sıfır** (`metadata/split_manifest.json`).
+
+Ayrıca `scripts/06_split.py` eski hâlinde hiçbir denetim yapmadan
+«Guaranteed zero data leakage» yazdırıyordu; bu doğru değildi ve betik gerçek bir
+doğrulayıcı olarak yeniden yazılmıştır.
 
 ---
 

@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-17",
+  "random_seed": 42,
+  "split_strategy": "group_by_document_id",
+  "total_segments": 2133,
+  "total_documents": 1352,
+  "total_characters": 6449341,
+  "total_tokens": 1695929,
+  "languages_by_segment": {
+    "en": 1255,
+    "fr": 853,
+    "mixed": 25
+  },
+  "languages_by_token": {
+    "fr": 1275487,
+    "en": 398496,
+    "mixed": 21946
+  },
+  "subtopics": {
+    "economie": 455,
+    "droit": 399,
+    "histoire": 312,
+    "social": 221,
+    "sante": 151,
+    "education": 112,
+    "demographie": 85,
+    "environnement": 83,
+    "administration": 82,
+    "general": 55,
+    "culture_tourisme": 43,
+    "biodiversite": 36,
+    "infrastructures_transport": 30,
+    "energie_mines": 27,
+    "agriculture": 23,
+    "geographie": 10,
+    "securite": 9
+  },
+  "splits": {
+    "train": {
+      "segments": 1919,
+      "documents": 1265
+    },
+    "validation": {
+      "segments": 107,
+      "documents": 34
+    },
+    "test": {
+      "segments": 107,
+      "documents": 53
+    }
+  },
+  "leakage_audit": {
+    "train_test_shared_document_ids": 0,
+    "train_validation_shared_document_ids": 0,
+    "validation_test_shared_document_ids": 0
+  }
+}

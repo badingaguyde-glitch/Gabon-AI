@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 def main():
-    print("[07_TOKEN_COUNT] Calculating corpus token metrics (Qwen/Qwen2.5-7B tokenizer profile)...")
+    print("[07_TOKEN_COUNT] Calculating corpus token metrics (Qwen2.5 tokenizer profile)...")
     train_file = Path("data/final/train.jsonl")
     if not train_file.exists():
         print("data/final/train.jsonl not found.")

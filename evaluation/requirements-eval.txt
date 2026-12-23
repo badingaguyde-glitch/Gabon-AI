@@ -1,0 +1,18 @@
+# ==============================================================================
+# Dependances d'evaluation - GabonLLM
+# ==============================================================================
+# evaluation/metrics.py n'a AUCUNE dependance : ROUGE-L, BLEU et chrF++ y sont
+# implementes avec la seule bibliotheque standard et verifies par self_test().
+# Les backends ollama et openai de inference.py n'utilisent qu'urllib.
+#
+# Les paquets ci-dessous ne servent qu'au backend 'hf' (perplexite, inference
+# locale) et a BERTScore.
+# ==============================================================================
+
+transformers>=4.44.0    # chargement des modeles, requis par eval_perplexity.py
+torch>=2.3.0            # backend GPU
+accelerate>=0.33.0      # device_map="auto"
+bitsandbytes>=0.43.0    # EVAL_LOAD_4BIT=1 pour evaluer un 7B sur un GPU 16 Go
+
+# Optionnel : BERTScore (--bertscore). Telecharge un modele de langue.
+# bert-score>=0.3.13

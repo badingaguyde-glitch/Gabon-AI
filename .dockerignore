@@ -1,0 +1,24 @@
+# Donnees volumineuses montees en volume plutot que copiees dans l'image
+datasets/
+data/
+knowledge/
+legal/
+species/
+Histoire/
+notebooks/
+reports/
+rag/index/
+training/data/
+models/*.gguf
+evaluation/results/
+
+# Artefacts de developpement
+.git/
+.gitattributes
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+*.bak
+*.log

@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-17",
+  "random_seed": 42,
+  "cpt": {
+    "documents": {
+      "train": 1265,
+      "validation": 34,
+      "test": 53
+    },
+    "segments": {
+      "train": 1919,
+      "validation": 107,
+      "test": 107
+    },
+    "tokens": {
+      "train": 1463581,
+      "validation": 127741,
+      "test": 104607
+    },
+    "leaks": {
+      "train_test": 0,
+      "train_validation": 0,
+      "validation_test": 0
+    }
+  },
+  "cpt_held_out_documents": 87,
+  "sft": {
+    "total_examples": 4932,
+    "splits": {
+      "train": 4327,
+      "validation": 354,
+      "test": 251
+    },
+    "languages": {
+      "train": {
+        "fr": 3518,
+        "en": 566,
+        "tr": 243
+      },
+      "validation": {
+        "fr": 318,
+        "en": 25,
+        "tr": 11
+      },
+      "test": {
+        "fr": 213,
+        "en": 27,
+        "tr": 11
+      }
+    },
+    "task_types": {
+      "train": {
+        "valeur_indicateur": 1773,
+        "attribution_juridique": 636,
+        "analyse_article_loi": 388,
+        "analyse_tendance": 386,
+        "situation_recente": 226,
+        "definition_concept": 214,
+        "profil_biodiversite": 199,
+        "explication_synthese": 174,
+        "taxonomie_espece": 99,
+        "bilgi_yetersizligi": 96,
+        "traduction_fr_tr": 47,
+        "traduction_fr_en": 44,
+        "structure_legale": 20,
+        "traduction_tr_fr": 10,
+        "traduction_en_fr": 10,
+        "methodologie_enquete": 2,
+        "variables_metriques": 1,
+        "contexte_reglementaire": 1,
+        "description_donnees": 1
+      },
+      "validation": {
+        "attribution_juridique": 167,
+        "analyse_article_loi": 129,
+        "bilgi_yetersizligi": 12,
+        "traduction_fr_en": 9,
+        "valeur_indicateur": 8,
+        "traduction_fr_tr": 6,
+        "profil_biodiversite": 5,
+        "explication_synthese": 4,
+        "traduction_en_fr": 4,
+        "traduction_tr_fr": 4,
+        "analyse_tendance": 3,
+        "taxonomie_espece": 2,
+        "contexte_reglementaire": 1
+      },
+      "test": {
+        "valeur_indicateur": 71,
+        "analyse_article_loi": 64,
+        "attribution_juridique": 44,
+        "situation_recente": 12,
+        "bilgi_yetersizligi": 12,
+        "analyse_tendance": 10,
+        "profil_biodiversite": 9,
+        "definition_concept": 7,
+        "traduction_fr_tr": 5,
+        "taxonomie_espece": 5,
+        "explication_synthese": 5,
+        "traduction_fr_en": 3,
+        "traduction_en_fr": 2,
+        "traduction_tr_fr": 2
+      }
+    },
+    "internal_leaks": {
+      "train_test": 0,
+      "train_validation": 0,
+      "validation_test": 0
+    },
+    "cross_cpt_leaks": 0,
+    "examples_forced_to_eval": 298
+  },
+  "guarantees": [
+    "Aucun document_id partagé entre les splits du corpus CPT.",
+    "Aucune group_key partagée entre les splits du jeu SFT.",
+    "Aucun exemple SFT de sft_train ne dérive d'un document réservé à la validation ou au test du corpus CPT.",
+    "Les exemples de refus hors domaine sont répartis 80/10/10 par exemple, car ils évaluent un comportement et non une connaissance."
+  ]
+}

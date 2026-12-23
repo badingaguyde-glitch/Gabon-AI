@@ -52,7 +52,9 @@ preprocessing:
     random_seed: 42
 
 tokenizer:
-  model_family: "Qwen/Qwen2.5-7B"
+  # Le tokenizer Qwen2.5 est identique quelle que soit la taille du modèle.
+  # Le 3B est retenu pour l'entraînement : voir experiments.md (17.12.2026).
+  model_family: "Qwen/Qwen2.5-3B"
   alternative_model: "google/gemma-2-9b"
   vocab_size: 152064
   chars_per_token_approx: 3.8
