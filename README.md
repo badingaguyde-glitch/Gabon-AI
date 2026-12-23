@@ -6,6 +6,36 @@
 [![Dataset Status: Vize Ready](https://img.shields.io/badge/Dataset_Status-Vize_v1.0_Ready-green.svg)](data/final/)
 [![Code Style: Black / Flake8](https://img.shields.io/badge/code%20style-pep8-orange.svg)](https://www.python.org/dev/peps/pep-0008/)
 
+> ## 🏁 Final teslim — 23.12.2026
+>
+> **Bu README vize dönemini anlatır. Proje o aşamayı geçti: model eğitildi,
+> değerlendirildi ve yayımlandı.** Aşağıdaki metin veri seti hazırlığını
+> belgelemek için olduğu gibi bırakılmıştır.
+>
+> | Ne | Nerede |
+> | :--- | :--- |
+> | **Model (GGUF Q4_K_M, 1,8 GB)** | <https://huggingface.co/dajospin/GabonLLM-3B-Instruct-v1> |
+> | Jüri değerlendirme raporu | [`reports/final_evaluation_report.md`](reports/final_evaluation_report.md) |
+> | Sunum planı | [`reports/final_sunum_plani.md`](reports/final_sunum_plani.md) |
+> | Deney günlüğü (9 olay) | [`experiments.md`](experiments.md) |
+> | Durum fişi | [`REPRISE.md`](REPRISE.md) |
+> | Kurulum ve lisans | [`models/README.md`](models/README.md) |
+>
+> Ölçülen sonuç — beş yapılandırma, **aynı test kümesi ve aynı puanlama kodu**
+> ([`evaluation/suites.py`](evaluation/suites.py)):
+>
+> | | Temel | CPT | +SFT | +RAG | **+RAG + eşik** |
+> | :--- | ---: | ---: | ---: | ---: | ---: |
+> | Alan perplexitesi | 4.635 | **4.095** | 4.214 | — | — |
+> | Sayısal doğruluk | 0.460 | 0.495 | 0.586 | 0.823 | **0.826** |
+> | Alan disiplini | 0.091 | 0.000 | 0.636 | 0.398 | **0.750** |
+>
+> Dayanaklandırma: üretilen 432 sayıdan **310'u (%71,8)** alıntılanan pasajlarda
+> gerçekten mevcut. Ölçülen kusurlar — SFT'de aşırı öğrenme, %15,5 yinelemeli
+> bozulma — gizlenmemiş, raporlanmıştır.
+
+---
+
 Bu depo, Bilgisayar Mühendisliği Bölümü **Bitirme Projesi Vize Dönemi** kapsamında gerçekleştirilen tüm mühendislik çalışmalarını ve veri setlerini içermektedir.
 
 **Vize Rehberi** (*Alana Özel Bir Dil Modeli İçin Veri Seti Hazırlama*) ilkelerine tam uyumlu olarak, bu aşamada bir model eğitimi yapılmamış; bunun yerine alana özel bir dil modelinin eğitiminde doğrudan kullanılabilecek, kaynağı doğrulanmış, temizlenmiş, tekrarsız ve belgelenmiş iki temel veri seti hazırlanmıştır:

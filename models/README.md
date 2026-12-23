@@ -31,13 +31,16 @@ git clone https://github.com/badingaguyde-glitch/Gabon-AI
 cd Gabon-AI
 ```
 
-Puis placer le `.gguf` dans `models/`. Si le modèle est publié sur Hugging Face :
+Puis récupérer le modèle depuis Hugging Face — il est publié ici :
+**<https://huggingface.co/dajospin/GabonLLM-3B-Instruct-v1>**
 
 ```bash
 pip install -U huggingface_hub
-hf download <utilisateur>/GabonLLM-3B-Instruct-v1 \
-    GabonLLM-3B-Instruct-v1.Q4_K_M.gguf --local-dir models/
+hf download dajospin/GabonLLM-3B-Instruct-v1 \
+    GabonLLM-3B-Instruct-v1.Q4_K_M.gguf Modelfile --local-dir models/
 ```
+
+Le dépôt est public : aucun jeton n'est nécessaire pour télécharger.
 
 ### 3. Vérifier l'intégrité du téléchargement
 
@@ -111,11 +114,32 @@ RAG du projet, et ces chiffres en sont la justification expérimentale.
 
 ---
 
-## Licence
+## Licence — vérifiée le 23/12/2026
 
-Dérivé de `Qwen/Qwen2.5-3B`. **Vérifiez la licence du modèle d'origine avant
-toute diffusion publique** : les modèles Qwen2.5 sont distribués sous Apache 2.0
-ou sous la Qwen Research License selon leur taille, et cette dernière restreint
-l'usage commercial. Pour un travail universitaire, l'usage est couvert dans les
-deux cas ; pour une publication sur Hugging Face, indiquez explicitement la
-licence héritée.
+Dérivé de `Qwen/Qwen2.5-3B`, qui n'est **pas** sous Apache 2.0 comme la plupart
+des tailles de Qwen2.5, mais sous **Qwen Research License** (`license_name:
+qwen-research`). Texte officiel :
+<https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE>
+
+| Point | Ce que dit la licence |
+| :--- | :--- |
+| Usage commercial | **interdit** — § 1(i) et 2(a) : « research or evaluation purposes only » ; une licence distincte d'Alibaba Cloud est requise (§ 2(b)) |
+| Recherche, évaluation, usage universitaire | autorisé |
+| Œuvres dérivées | autorisées, et vous en êtes propriétaire (§ 5(a)) ; elles peuvent porter vos propres termes (§ 3(d)) |
+| Préfixe « Qwen » dans le nom | **non exigé** — la licence n'impose aucun préfixe |
+| Droit applicable | lois de la Chine, tribunaux de Hangzhou (§ 8) |
+
+Quatre obligations s'appliquent à toute redistribution, et elles sont remplies
+dans le dépôt Hugging Face :
+
+| Clause | Obligation | Fichier |
+| :--- | :--- | :--- |
+| § 3(a) | fournir une copie de l'accord | `LICENSE` |
+| § 3(b) | signaler les fichiers modifiés | `NOTICE` |
+| § 3(c) | conserver la mention d'attribution d'Alibaba Cloud | `NOTICE` |
+| § 4(b) | afficher « Built with Qwen » en évidence | première ligne de la fiche |
+
+Les données d'entraînement proviennent de sources publiques documentées dans
+`DATASET_CARD.md` ; chacune conserve sa propre licence.
+
+> Ceci est une lecture de la licence, pas un avis juridique.
