@@ -85,4 +85,85 @@ Rastgele seçilen **150 talimat örneği** üzerinde yapılan manuel kontrolde:
 Tespit edilen 4 küçük anlatım kusuru v1.0 sürümünde düzeltilmiştir.
 
 ## Veri Ayrımı ve Veri Sızıntısını Önleme
-Instruction seti oluşturulurken, **Corpus test kümesinde yer alan dokümanlardan çıkarılan örnekler eğitim kümesine kesinlikle dahil edilmemiştir**. Böylece değerlendirme sırasında modelin daha önce ezberlediği bilgiyi tekrar etmesi (data leakage) engellenmiştir.
+
+> [!WARNING]
+> **Düzeltme (2026-12-17).** Bu bölüm önceden, Corpus test kümesindeki dokümanlardan
+> türeyen örneklerin eğitim kümesine dahil edilmediğini belirtiyordu. Final dönemi
+> denetiminde bunun **doğru olmadığı** saptanmıştır: v1.0 sürümünde 1.304 örnek, CPT
+> derleminin doğrulama veya test kümesine ayrılmış dokümanlardan türüyordu. Ayrıca
+> örneklerin %61'i (4.348 örnekten 2.655'i) `DOC_GABON_ARCHIVE` genel kimliğini
+> taşıdığından, kaynağa göre ayrım yapmak teknik olarak mümkün değildi.
+
+Sorun iki değişiklikle çözülmüştür:
+
+1. **`group_key` alanı eklendi.** Gösterge soruları `doc_id` yerine Dünya Bankası
+   gösterge koduyla (`IND:<kod>`), tür soruları `SPC:<species_id>` ile, doküman
+   soruları `DOC:<doc_id>` ile gruplanır. Özgün grup sayısı 71'den **1.341'e**
+   çıkmıştır; ayrım artık anlamlıdır.
+
+2. **İki yönlü etkinlik denetimi** (`training/01_prepare_training_data.py`):
+   - *İç etkinlik*: aynı `group_key` değerini taşıyan tüm örnekler tek bir kümeye düşer.
+     Aksi hâlde model, test sorusuyla tam olarak aynı kanun maddesine veya aynı
+     göstergeye dair başka bir soruyu eğitimde görmüş olurdu.
+   - *Çapraz etkinlik*: CPT derleminin doğrulama/test kümesine ayrılmış bir
+     dokümanından türeyen hiçbir örnek `sft_train` içine giremez.
+
+Denetim sonucu her çalıştırmada `training/data/leakage_report.json` dosyasına yazılır
+ve sızıntı bulunursa betik hata kodu döndürür.
+
+---
+
+## Instruction Dataset v1.1 — Çok Dilli Genişletme (2026-12-17)
+
+v1.0 tamamen Fransızcaydı: tek bir İngilizce veya Türkçe örnek, tek bir çeviri
+talimatı içermiyordu. Oysa projenin işlevsel gerekliliği, modelin üç dilde yanıt
+verebilmesi ve istendiğinde çeviri yapabilmesidir. Ankraj örneği olmadan model,
+sorunun dili ne olursa olsun Fransızca yanıt verir.
+
+`training/00_build_multilingual_sft.py` betiği **584 çok dilli örnek** üretir ve
+`data/final/instruction_multilingual_v1.1.jsonl` dosyasına yazar. Birleştirilmiş
+nihai set `data/final/instruction_v1.1.jsonl`: **4.932 örnek**.
+
+| Dil | Örnek sayısı | Oran |
+| :--- | ---: | ---: |
+| Fransızca (`fr`) | 4.049 | %82,1 |
+| İngilizce (`en`) | 618 | %12,5 |
+| Türkçe (`tr`) | 265 | %5,4 |
+| **Toplam** | **4.932** | **%100,0** |
+
+### Üretim yöntemi — serbest çeviri yok
+
+Tüm yanıtlar, bilgi tabanının **yapılandırılmış ve doğrulanabilir** alanlarından
+türetilmiştir: bilimsel ad, Fransızca/İngilizce yaygın adlar, IUCN statüsü,
+taksonomi, kanun numarası, madde sayısı, gösterge kodu, yıl ve değer.
+
+Hukuki metinlerde **bilinçli olarak serbest çeviri yapılmamıştır.** Gabon mevzuatı
+yalnızca Fransızca aslıyla bağlayıcıdır; resmî olmayan bir çevirinin hukuki değeri
+yoktur. Bu nedenle çok dilli hukuk örnekleri, yanıtı İngilizce veya Türkçe verirken
+maddeyi **Fransızca aslıyla alıntılar** ve bunun nedenini açıkça belirtir. Bu,
+hukuk alanında beklenen davranıştır ve modelin kanun çevirisi uydurmasını önler.
+
+Çeviri çiftleri (`traduction_*`), aynı verilerden gabarit ile üretilmiş kısa ve
+olgusal cümleler üzerinde kurulur: hem kaynak hem hedef denetim altındadır, dolayısıyla
+çeviri yapı gereği sadıktır.
+
+### Yeni görev türleri
+
+| Görev türü | Açıklama | Sayı |
+| :--- | :--- | ---: |
+| `traduction_fr_tr` | Fransızcadan Türkçeye çeviri talimatı | 58 |
+| `traduction_fr_en` | Fransızcadan İngilizceye çeviri talimatı | 56 |
+| `traduction_tr_fr` | Türkçeden Fransızcaya çeviri talimatı | 16 |
+| `traduction_en_fr` | İngilizceden Fransızcaya çeviri talimatı | 16 |
+
+Ayrıca `bilgi_yetersizligi` kategorisi İngilizce ve Türkçe alan dışı ret örnekleriyle
+genişletilmiştir (120 örnek): model, alan dışı bir soruyu hangi dilde alırsa alsın
+aynı dilde kibarca reddetmelidir.
+
+### v1.0'daki yinelenen örneklerin temizlenmesi
+
+v1.0'da 80 yinelenen talimat metni bulunuyordu. Bunların tamamı ret kategorisinden
+kaynaklanıyordu: 8 alan dışı soru, yalnızca iki farklı yeniden ifade kalıbıyla
+(`"Question : {q}"` ve `"Dis-moi, {q}"`) 12 kez çoğaltılmış, dolayısıyla her metin
+6 kez tekrar etmişti. Kalıp sayısı 12'ye çıkarılmış ve üretim sırasında tam
+yinelenme denetimi eklenmiştir: güncel sette **0 yinelenen talimat** vardır.

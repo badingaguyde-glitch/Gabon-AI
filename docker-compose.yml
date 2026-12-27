@@ -1,0 +1,90 @@
+# ==============================================================================
+# GabonLLM — pile complète reproductible
+# ==============================================================================
+# Trois services :
+#   ollama  : sert le modèle GGUF Q4_K_M produit par le notebook SFT
+#   api     : API FastAPI + interface web + moteur RAG
+#   indexer : tâche ponctuelle qui construit l'index ChromaDB (profil "setup")
+#
+# Démarrage complet :
+#   1. Déposer GabonLLM-7B-Instruct-v1.Q4_K_M.gguf dans ./models/
+#   2. docker compose --profile setup up indexer     # construit l'index RAG
+#   3. docker compose up -d                          # lance ollama + api
+#   4. docker compose exec ollama ollama create gabonllm -f /models/Modelfile
+#   5. Ouvrir http://localhost:8000
+#
+# Sans GPU, Ollama fonctionne sur CPU : comptez 5 à 15 tokens/seconde avec un
+# modèle 7B quantifié en Q4_K_M, ce qui suffit pour une démonstration.
+# ==============================================================================
+
+services:
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: gabonllm-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+      - ./models:/models:ro          # GGUF + Modelfile
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    # Décommenter pour l'accélération GPU NVIDIA (nvidia-container-toolkit requis) :
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gabonllm-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      GABONLLM_MODEL: "ollama:gabonllm"
+      OLLAMA_URL: "http://ollama:11434"
+      GABONLLM_CORS: "*"
+    volumes:
+      # L'index RAG et les jeux de données restent hors image : ils changent à
+      # chaque réindexation et pèsent plusieurs centaines de Mo.
+      - ./rag/index:/srv/gabonllm/rag/index
+      - ./datasets:/srv/gabonllm/datasets:ro
+      - ./training/data:/srv/gabonllm/training/data:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  # Tâche ponctuelle : construction de l'index vectoriel.
+  # Elle n'est lancée qu'avec --profile setup, car elle télécharge le modèle
+  # d'embedding (~2,2 Go pour bge-m3) et dure plusieurs minutes.
+  indexer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gabonllm-indexer
+    profiles: ["setup"]
+    command: >
+      python rag/build_index.py
+      --embedding-model BAAI/bge-m3
+      --batch-size 128
+    volumes:
+      - ./rag/index:/srv/gabonllm/rag/index
+      - ./datasets:/srv/gabonllm/datasets:ro
+      - hf-cache:/home/gabon/.cache/huggingface
+    environment:
+      PYTHONUTF8: "1"
+
+volumes:
+  ollama-data:
+  hf-cache:

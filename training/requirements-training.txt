@@ -1,0 +1,36 @@
+# ==============================================================================
+# Dépendances d'entraînement — GabonLLM (CPT + SFT)
+# ==============================================================================
+# Ces paquets ne sont PAS nécessaires pour le pipeline de données du Vize
+# (voir requirements.txt à la racine, qui reste volontairement léger).
+# Ils s'installent dans l'environnement GPU (Google Colab T4 / L4 / A100).
+#
+# Installation sur Colab (ordre important, Unsloth gère ses propres pins) :
+#     pip install -q "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
+#     pip install -q --no-deps "xformers<0.0.27" trl peft accelerate bitsandbytes
+#
+# Installation locale (GPU NVIDIA, CUDA 12.1+) : pip install -r requirements-training.txt
+# ==============================================================================
+
+# --- Noyau d'entraînement ---
+torch>=2.3.0                  # backend GPU
+unsloth>=2024.8               # QLoRA accéléré, train_on_responses_only, export GGUF
+transformers>=4.44.0          # modèles et tokenizers Qwen2.5
+trl>=0.9.6                    # SFTTrainer
+peft>=0.12.0                  # adaptateurs LoRA
+accelerate>=0.33.0            # placement des tenseurs et entraînement distribué
+bitsandbytes>=0.43.0          # quantification 4 bits (QLoRA)
+datasets>=2.20.0              # chargement des JSONL
+sentencepiece>=0.2.0          # tokenisation
+
+# --- Suivi d'expérience ---
+wandb>=0.17.0                 # courbes train/loss, eval/loss, VRAM, learning_rate
+
+# --- Utilitaires ---
+PyYAML>=6.0                   # lecture de config.yaml
+huggingface-hub>=0.24.0       # publication des poids et adaptateurs
+tqdm>=4.66.0                  # barres de progression
+
+# --- Optionnel : inférence rapide après entraînement ---
+# vllm>=0.5.0                 # service d'inférence haut débit (GPU uniquement)
+# llama-cpp-python>=0.2.80    # inférence locale GGUF pour la soutenance

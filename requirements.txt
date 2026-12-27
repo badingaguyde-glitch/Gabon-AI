@@ -15,3 +15,11 @@ pandas>=2.0            # DTA / SAS / SPSS / Parquet / XLS helpers
 # py7zr>=0.20          # .7z archives
 # langdetect>=1.0.9    # better language detection
 # h5py / netCDF4       # HDF5 / NetCDF metadata
+
+# ==============================================================================
+# Dependances des phases finales (installees separement, selon le besoin)
+# ==============================================================================
+#   training/requirements-training.txt   GPU : unsloth, trl, peft, wandb
+#   evaluation/requirements-eval.txt     evaluation : transformers, bert-score
+#   rag/requirements-rag.txt             RAG : chromadb, sentence-transformers
+#   app/requirements-app.txt             API : fastapi, uvicorn (inclut le RAG)

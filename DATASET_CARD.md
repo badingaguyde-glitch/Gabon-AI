@@ -64,14 +64,15 @@ JSON Lines (`.jsonl`). Her satır bir dokümandır ve şu metadata alanlarını 
 
 | Ölçüt | Değer |
 | :--- | :--- |
-| **Final doküman sayısı** | **2.134** |
-| **Toplam karakter sayısı** | **12.907.476** |
+| **Final segment sayısı** | **2.133** |
+| **Özgün doküman sayısı (`document_id`)** | **1.352** |
+| **Toplam karakter sayısı** | **6.449.341** |
 | **Toplam kelime sayısı** | **1.009.778** |
-| **Toplam token sayısı (Qwen 2.5 tokenizer)** | **3.395.898** |
-| Ortalama doküman uzunluğu | 1.591 token |
-| Medyan doküman uzunluğu | 845 token |
-| 95. yüzdelik (P95) | 4.210 token |
-| Dil dağılımı (Fransızca / İngilizce) | %94,7 / %5,3 |
+| **Toplam token sayısı (Qwen 2.5 tokenizer, tahmini)** | **1.695.929** |
+| Ortalama segment uzunluğu | 795 token |
+| Medyan segment uzunluğu | 442 token |
+| 95. yüzdelik (P95) | 1.578 token |
+| Dil dağılımı, token ağırlıklı (FR / EN / karma) | %75,2 / %23,5 / %1,3 |
 
 ### Alt Konu Dağılımı (Subtopics)
 - **Ekonomi ve Kamu Maliyesi**: 455 doküman (%21,3)
@@ -84,7 +85,7 @@ JSON Lines (`.jsonl`). Her satır bir dokümandır ve şu metadata alanlarını 
 - **Çevre, İklim ve Orman**: 83 doküman (%3,9)
 - **Kamu Yönetimi**: 82 doküman (%3,8)
 - **Genel Bilgiler**: 55 doküman (%2,6)
-- **Kültür ve Turizm**: 44 doküman (%2,1)
+- **Kültür ve Turizm**: 43 segment (%2,0)
 - **Biyoçeşitlilik ve Korunan Türler**: 36 doküman (%1,7)
 - **Altyapı ve Ulaşım**: 30 doküman (%1,4)
 - **Enerji ve Madencilik**: 27 doküman (%1,3)
@@ -93,13 +94,22 @@ JSON Lines (`.jsonl`). Her satır bir dokümandır ve şu metadata alanlarını 
 - **Güvenlik**: 9 doküman (%0,4)
 
 ## Veri Ayrımı (Data Leakage Önleme)
-Veri ayrımı **kesinlikle doküman düzeyinde** yapılmış olup `RANDOM_SEED = 42` parametresiyle `scripts/06_split.py` tarafından gerçekleştirilmiştir:
-- **Train (Eğitim kümesi)**: 1.920 doküman (%90,0) -> `data/final/train.jsonl`
-- **Validation (Doğrulama kümesi)**: 106 doküman (%5,0) -> `data/final/validation.jsonl`
-- **Test (Test kümesi)**: 108 doküman (%5,0) -> `data/final/test.jsonl`
+Veri ayrımı **kesinlikle `document_id` düzeyinde** yapılır: aynı dokümandan gelen tüm
+segmentler tek bir kümeye atanır. Ayrım `build_vize_artifacts.py` içindeki
+`build_domain_corpus()` tarafından `RANDOM_SEED = 42` ile gerçekleştirilir ve
+`scripts/06_split.py` tarafından denetlenir (sızıntı varsa betik hata kodu döndürür):
+- **Train**: 1.919 segment / 1.265 doküman (%90,0) -> `data/final/train.jsonl`
+- **Validation**: 107 segment / 34 doküman (%5,0) -> `data/final/validation.jsonl`
+- **Test**: 107 segment / 53 doküman (%5,0) -> `data/final/test.jsonl`
+
+Denetim sonucu `metadata/split_manifest.json` dosyasına yazılır:
+`train ∩ test = 0`, `train ∩ validation = 0`, `validation ∩ test = 0`.
 
 > [!IMPORTANT]
-> Dokümanlar bölünmeden önce parçalara (chunk) ayrılmamıştır. Aynı dokümanın bir parçası eğitime, başka bir parçası teste kesinlikle düşemez; veri sızıntısı (*data leakage*) tamamen engellenmiştir.
+> Kaynak derlemde uzun dokümanlar birden çok segmente ayrılmıştır ve bu segmentler
+> aynı `document_id` değerini paylaşır. Bu nedenle ayrım satır düzeyinde değil, **grup
+> düzeyinde** yapılır: bir dokümanın bir segmenti eğitime, başka bir segmenti teste
+> düşemez. Etkinlik `scripts/06_split.py` ile her çalıştırmada yeniden doğrulanır.
 
 ## Lisans ve Etik
 Veri setindeki tüm kaynaklar kamuya açık devlet yayınlarından, açık lisanslı uluslararası veri tabanlarından (Dünya Bankası, Zenodo, Mendeley) veya Creative Commons lisanslı arşivlerden derlenmiştir.

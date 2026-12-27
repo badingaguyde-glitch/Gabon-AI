@@ -1,0 +1,15 @@
+# ==============================================================================
+# Dependances du backend API - GabonLLM
+# ==============================================================================
+# L'interface (app/ui/index.html) n'a aucune dependance : HTML/CSS/JS natif,
+# servi en statique par FastAPI. Aucun npm, aucun build.
+# ==============================================================================
+
+fastapi>=0.112.0        # framework API + documentation OpenAPI automatique
+uvicorn[standard]>=0.30 # serveur ASGI
+pydantic>=2.8.0         # validation des schemas de requete/reponse
+python-multipart>=0.0.9 # formulaires
+
+# Le RAG est optionnel au demarrage : /health signale son absence et la
+# recherche documentaire est desactivee cote interface.
+-r ../rag/requirements-rag.txt

@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-17T23:35:15",
+  "embedding_model": "intfloat/multilingual-e5-base",
+  "collection": "gabon_knowledge",
+  "total_passages": 13845,
+  "vector_indexed": 13845,
+  "by_kind": {
+    "law_article": 5280,
+    "species": 242,
+    "document": 8323
+  },
+  "bm25_terms": 58699,
+  "dry_run": false,
+  "complete": true
+}

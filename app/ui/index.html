@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GabonLLM</title>
+<style>
+  :root {
+    --green:   #0a6b3d;
+    --green-d: #084f2d;
+    --yellow:  #f5c518;
+    --blue:    #1b6ca8;
+    --bg:      #f4f6f5;
+    --panel:   #ffffff;
+    --ink:     #16221c;
+    --muted:   #5e6b64;
+    --line:    #dde4e0;
+    --radius:  10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    background: linear-gradient(135deg, var(--green-d), var(--green));
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 19px; margin: 0; letter-spacing: .3px; }
+  header .flag {
+    width: 34px; height: 23px; border-radius: 3px; overflow: hidden;
+    display: flex; flex-direction: column; flex: none;
+  }
+  header .flag i { flex: 1; }
+  header .flag i:nth-child(1) { background: var(--green); }
+  header .flag i:nth-child(2) { background: var(--yellow); }
+  header .flag i:nth-child(3) { background: var(--blue); }
+  header .sub { font-size: 12.5px; opacity: .88; }
+  header .spacer { flex: 1; }
+  #status {
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.16); white-space: nowrap;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 16px;
+    padding: 16px;
+    max-width: 1320px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .panel h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .6px;
+    color: var(--muted); margin: 0; padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .controls {
+    display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    padding: 12px 14px; border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .controls label { display: flex; align-items: center; gap: 6px; }
+  select, button, textarea, input {
+    font: inherit; border-radius: 7px; border: 1px solid var(--line);
+  }
+  select, input[type="number"] { padding: 5px 8px; background: #fff; }
+  .switch { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+  .switch input { width: 16px; height: 16px; accent-color: var(--green); }
+
+  #log { padding: 14px; min-height: 260px; max-height: 56vh; overflow-y: auto; }
+  .msg { margin-bottom: 14px; }
+  .msg .who {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  .msg .body {
+    padding: 10px 12px; border-radius: 8px; white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .msg.user .body { background: #e8f1ec; border: 1px solid #cfe0d6; }
+  .msg.bot  .body { background: #fbfcfb; border: 1px solid var(--line); }
+  .msg.err  .body { background: #fdeceb; border: 1px solid #f3c2bd; color: #8a2018; }
+  .msg .meta { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+  .cite {
+    display: inline-block; background: var(--green); color: #fff;
+    border-radius: 4px; padding: 0 5px; font-size: 12px; font-weight: 600;
+    margin: 0 1px; cursor: pointer;
+  }
+
+  .composer { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  textarea {
+    flex: 1; resize: vertical; min-height: 62px; padding: 9px 11px;
+  }
+  button.send {
+    background: var(--green); color: #fff; border: none; padding: 0 20px;
+    font-weight: 600; cursor: pointer; align-self: stretch;
+  }
+  button.send:hover { background: var(--green-d); }
+  button.send:disabled { background: #9fb3a8; cursor: not-allowed; }
+
+  .examples { padding: 10px 14px 14px; display: flex; gap: 7px; flex-wrap: wrap; }
+  .examples button {
+    background: #eef3f0; border: 1px solid var(--line); color: var(--ink);
+    padding: 5px 10px; font-size: 12.5px; cursor: pointer;
+  }
+  .examples button:hover { background: #e2ebe6; }
+
+  .src { padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .src:last-child { border-bottom: none; }
+  .src .n {
+    display: inline-block; background: var(--green); color: #fff;
+    width: 20px; height: 20px; line-height: 20px; text-align: center;
+    border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 7px;
+  }
+  .src .cit { font-weight: 600; }
+  .src .kind {
+    font-size: 11px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .4px; margin-top: 3px;
+  }
+  .src .ex { color: var(--muted); font-size: 12.5px; margin-top: 6px;
+             max-height: 76px; overflow: hidden; }
+  .src.hl { background: #fffbe8; }
+  .empty { padding: 14px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div>
+    <h1>GabonLLM</h1>
+    <div class="sub">Biodiversité · Droit de l'environnement · Indicateurs · Histoire</div>
+  </div>
+  <span class="spacer"></span>
+  <span id="status">vérification…</span>
+</header>
+
+<div class="layout">
+  <section class="panel">
+    <div class="controls">
+      <label class="switch" title="Compare une réponse appuyée sur des sources citées à une réponse issue des seuls poids du modèle">
+        <input type="checkbox" id="useRag" checked>
+        <span>Recherche documentaire (RAG)</span>
+      </label>
+      <label>Langue
+        <select id="lang">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </label>
+      <label>Passages
+        <input type="number" id="topk" value="5" min="1" max="20" style="width:60px">
+      </label>
+      <label>Recherche
+        <select id="mode">
+          <option value="hybrid">Hybride</option>
+          <option value="dense">Dense</option>
+          <option value="lexical">Lexicale</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="log">
+      <div class="msg bot">
+        <div class="who">GabonLLM</div>
+        <div class="body">Bonjour. Posez-moi une question sur la biodiversité gabonaise, le droit de l'environnement, les indicateurs socio-économiques ou l'histoire du Gabon — en français, en anglais ou en turc.
+
+Désactivez la recherche documentaire pour comparer la réponse du modèle seul à une réponse appuyée sur des sources citées.</div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <textarea id="q" placeholder="Votre question… (Ctrl + Entrée pour envoyer)"></textarea>
+      <button class="send" id="send">Envoyer</button>
+    </div>
+
+    <div class="examples" id="examples"></div>
+  </section>
+
+  <aside class="panel">
+    <h2>Sources citées</h2>
+    <div id="sources"><div class="empty">Les sources utilisées apparaîtront ici après une réponse.</div></div>
+  </aside>
+</div>
+
+<script>
+const API = location.origin;
+const EXAMPLES = [
+  "Que prévoit le Code forestier gabonais sur les concessions forestières ?",
+  "Quel est le statut UICN de l'éléphant de forêt d'Afrique ?",
+  "Combien de parcs nationaux compte le Gabon ?",
+  "What is the IUCN status of the mandrill?",
+  "Gabon'da kaç millî park bulunmaktadır?",
+  "Quel est le cours du Bitcoin ?"
+];
+
+const $ = (id) => document.getElementById(id);
+
+function addMessage(kind, who, body, meta) {
+  const el = document.createElement("div");
+  el.className = "msg " + kind;
+  const m = meta ? `<div class="meta">${meta}</div>` : "";
+  el.innerHTML = `<div class="who">${who}</div><div class="body"></div>${m}`;
+  el.querySelector(".body").textContent = body;
+  $("log").appendChild(el);
+  $("log").scrollTop = $("log").scrollHeight;
+  return el;
+}
+
+// Transforme les marqueurs [1], [2]… en pastilles cliquables qui surlignent
+// la source correspondante dans le panneau latéral.
+function linkCitations(el) {
+  const body = el.querySelector(".body");
+  const html = body.textContent.replace(/\[(\d{1,2})\]/g,
+    (_, n) => `<span class="cite" data-n="${n}">[${n}]</span>`);
+  body.innerHTML = html;
+  body.querySelectorAll(".cite").forEach(tag => {
+    tag.onclick = () => {
+      document.querySelectorAll(".src").forEach(s => s.classList.remove("hl"));
+      const target = document.querySelector(`.src[data-n="${tag.dataset.n}"]`);
+      if (target) {
+        target.classList.add("hl");
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    };
+  });
+}
+
+function renderSources(sources) {
+  const box = $("sources");
+  if (!sources || !sources.length) {
+    box.innerHTML = '<div class="empty">Aucune source : réponse produite sans recherche documentaire.</div>';
+    return;
+  }
+  box.innerHTML = "";
+  sources.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "src";
+    el.dataset.n = s.index;
+    el.innerHTML = `<div><span class="n">${s.index}</span><span class="cit"></span></div>
+                    <div class="kind">${s.kind} · score ${s.score.toFixed(4)}</div>
+                    <div class="ex"></div>`;
+    el.querySelector(".cit").textContent = s.citation;
+    el.querySelector(".ex").textContent = s.excerpt;
+    box.appendChild(el);
+  });
+}
+
+async function checkHealth() {
+  try {
+    const r = await fetch(`${API}/health`);
+    const h = await r.json();
+    const model = h.model.available ? "modèle OK" : "modèle indisponible";
+    const rag = h.rag.available ? "RAG OK" : "RAG indisponible";
+    $("status").textContent = `${model} · ${rag}`;
+    $("status").title = [h.model.error, h.rag.error].filter(Boolean).join(" | ")
+                        || `Modèle : ${h.model.spec}`;
+    if (!h.rag.available) { $("useRag").checked = false; $("useRag").disabled = true; }
+  } catch (e) {
+    $("status").textContent = "API injoignable";
+  }
+}
+
+async function send() {
+  const query = $("q").value.trim();
+  if (!query) return;
+  $("q").value = "";
+  $("send").disabled = true;
+  addMessage("user", "Vous", query);
+  const pending = addMessage("bot", "GabonLLM", "…");
+
+  try {
+    const r = await fetch(`${API}/v1/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        use_rag: $("useRag").checked,
+        response_language: $("lang").value,
+        top_k: parseInt($("topk").value, 10) || 5,
+        retrieval_mode: $("mode").value
+      })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(typeof data.detail === "string"
+      ? data.detail : JSON.stringify(data.detail));
+
+    pending.querySelector(".body").textContent = data.answer || "(réponse vide)";
+    linkCitations(pending);
+    const tag = data.used_rag ? `RAG · ${data.sources.length} sources` : "sans RAG";
+    pending.insertAdjacentHTML("beforeend",
+      `<div class="meta">${tag} · ${data.language} · ${data.elapsed_seconds}s · ${data.model}</div>`);
+    renderSources(data.sources);
+  } catch (e) {
+    pending.className = "msg err";
+    pending.querySelector(".body").textContent = "Erreur : " + e.message;
+  } finally {
+    $("send").disabled = false;
+  }
+}
+
+EXAMPLES.forEach(text => {
+  const b = document.createElement("button");
+  b.textContent = text.length > 52 ? text.slice(0, 50) + "…" : text;
+  b.title = text;
+  b.onclick = () => { $("q").value = text; $("q").focus(); };
+  $("examples").appendChild(b);
+});
+
+$("send").onclick = send;
+$("q").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send();
+});
+checkHealth();
+</script>
+</body>
+</html>

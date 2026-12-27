@@ -1,0 +1,16 @@
+{
+  "perplexity": 4.213586495377446,
+  "mean_nll": 1.438314184173706,
+  "scored_tokens": 128079,
+  "documents_evaluated": 107,
+  "config": {
+    "max_length": 1024,
+    "stride": 512
+  },
+  "test_file": "training/data/cpt_test.jsonl",
+  "evaluation": "perplexity",
+  "label": "cpt_sft",
+  "model": "/kaggle/input/notebooks/alainjospindushime/gabonllm-sft/merged_16bit",
+  "generated_at": "2026-12-18T09:56:35",
+  "gpu": "Tesla T4"
+}

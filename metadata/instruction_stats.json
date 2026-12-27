@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-17",
+  "total_examples": 4348,
+  "task_types": {
+    "valeur_indicateur": 1793,
+    "attribution_juridique": 847,
+    "analyse_article_loi": 563,
+    "analyse_tendance": 338,
+    "situation_recente": 238,
+    "definition_concept": 221,
+    "explication_synthese": 171,
+    "bilgi_yetersizligi": 104,
+    "profil_biodiversite": 43,
+    "taxonomie_espece": 22,
+    "methodologie_enquete": 2,
+    "structure_legale": 2,
+    "contexte_reglementaire": 2,
+    "variables_metriques": 1,
+    "description_donnees": 1
+  },
+  "categories": {
+    "droit": 1417,
+    "economie": 1075,
+    "sante": 307,
+    "social": 274,
+    "demographie": 221,
+    "education": 179,
+    "environnement": 177,
+    "administration": 118,
+    "limite_connaissances": 104,
+    "biodiversite": 97,
+    "general": 86,
+    "energie_mines": 65,
+    "histoire": 58,
+    "infrastructures_transport": 54,
+    "agriculture": 51,
+    "culture_tourisme": 42,
+    "securite": 21,
+    "geographie": 2
+  },
+  "languages": {
+    "fr": 4017,
+    "en": 331
+  },
+  "distinct_group_keys": 1341,
+  "duplicates_removed": 0
+}

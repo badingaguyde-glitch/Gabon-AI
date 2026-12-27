@@ -1,0 +1,16 @@
+{
+  "perplexity": 4.634739638807156,
+  "mean_nll": 1.5335800245829245,
+  "scored_tokens": 128079,
+  "documents_evaluated": 107,
+  "config": {
+    "max_length": 1024,
+    "stride": 512
+  },
+  "test_file": "training/data/cpt_test.jsonl",
+  "evaluation": "perplexity",
+  "label": "base",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "generated_at": "2026-12-18T07:47:07",
+  "gpu": "Tesla T4"
+}
