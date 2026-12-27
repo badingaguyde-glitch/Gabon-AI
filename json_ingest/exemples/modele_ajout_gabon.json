@@ -1,0 +1,26 @@
+[
+  {
+    "category": "environnement",
+    "title": "Programme Gabon Bleu — Aires Marines Protégées",
+    "reference": "Décret Gabon Bleu",
+    "year": 2025,
+    "source": "Ministère des Eaux et Forêts / ANPN",
+    "text": "Le programme Gabon Bleu protège environ 26 % des eaux territoriales et de la zone économique exclusive (ZEE) de la République Gabonaise à travers un réseau de 9 parcs marins et 11 réserves aquatiques gérés par l'ANPN et la Direction Générale des Pêches."
+  },
+  {
+    "category": "biodiversite",
+    "title": "Cercopithecus solatus — Espèce Endémique du Gabon",
+    "reference": "UICN: VU | Endémique Gabon",
+    "year": 2025,
+    "source": "Inventaire Faunique National",
+    "text": "Le cercopithèque à queue de soleil (Cercopithecus solatus) est un primate forestier strictement endémique du Gabon, découvert en 1984 dans la forêt des Abeilles et protégé notamment au sein du Parc National de la Lopé."
+  },
+  {
+    "category": "droit",
+    "title": "Obligation d'Étude d'Impact Environnemental au Gabon",
+    "article": "Principe EIE",
+    "year": 2025,
+    "source": "Code de l'Environnement en République Gabonaise",
+    "text": "Tout projet industriel, minier, forestier ou d'infrastructure susceptible de porter atteinte aux écosystèmes en République Gabonaise est obligatoirement soumis à une Étude d'Impact Environnemental (EIE) préalable validée par la Direction Générale de l'Environnement et de la Protection de la Nature."
+  }
+]

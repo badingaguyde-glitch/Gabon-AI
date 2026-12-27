@@ -35,8 +35,6 @@ def fix_mojibake(text: str) -> str:
         "n?T": "n'",
         "c?T": "c'",
         "j?T": "j'",
-        "?": "À",
-        "": "à",
         "ǽgǸes": "âgées",
         "ǽgǸ": "âgé",
         "mǸnages": "ménages",
@@ -118,9 +116,8 @@ def fix_mojibake(text: str) -> str:
     for old, new in replacements.items():
         text = text.replace(old, new)
     
-    # Generic cleanup of weird single quotes or dangling question marks
+    # Generic cleanup of weird single quotes (only uppercase ?T to preserve URL query strings like ?title=)
     text = re.sub(r"([a-zA-ZÀ-ÿ])\?T([a-zA-ZÀ-ÿ])", r"\1'\2", text)
-    text = re.sub(r"([a-zA-ZÀ-ÿ])\?t([a-zA-ZÀ-ÿ])", r"\1'\2", text)
     text = re.sub(r"[ \t]+", " ", text)
     return text.strip()
 

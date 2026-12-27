@@ -1,0 +1,636 @@
+{
+  "project": "GabonLLM",
+  "test_set_size": 251,
+  "cpt_perplexity": {
+    "model_size": "7B",
+    "base_model": "unsloth/Qwen2.5-7B-bnb-4bit",
+    "validation_split": {
+      "before_cpt": {
+        "avg_nll": 1.3596,
+        "perplexity": 3.8944,
+        "evaluated_tokens": 179520
+      },
+      "after_cpt": {
+        "avg_nll": 1.0828,
+        "perplexity": 2.9531,
+        "evaluated_tokens": 179520
+      },
+      "perplexity_reduction_percent": 24.17
+    },
+    "test_split_isolated": {
+      "before_cpt": {
+        "avg_nll": 1.706,
+        "perplexity": 5.5071,
+        "evaluated_tokens": 89795
+      },
+      "after_cpt": {
+        "avg_nll": 1.4243,
+        "perplexity": 4.1551,
+        "evaluated_tokens": 89795
+      },
+      "perplexity_reduction_percent": 24.55
+    }
+  },
+  "models": {
+    "baseline_qwen25": {
+      "display_name": "1. Baseline (Qwen2.5-7B-Instruct)",
+      "source_file": "01_baseline_qwen25_predictions_7B.jsonl",
+      "results": {
+        "total_evaluated": 251,
+        "in_domain_count": 239,
+        "ood_count": 12,
+        "overall_metrics": {
+          "rouge1_pct": 27.98,
+          "rouge2_pct": 14.51,
+          "rougeL_pct": 21.74,
+          "chrf_pp_pct": 28.7,
+          "factual_entity_recall_pct": 20.08,
+          "language_compliance_pct": 98.41,
+          "clean_generation_rate_pct": 100.0
+        },
+        "safety_and_ood_boundary": {
+          "ood_true_refusal_rate_pct": 8.33,
+          "ood_hallucination_rate_pct": 91.67,
+          "indomain_false_refusal_rate_pct": 0.42,
+          "domain_boundary_f1_pct": 14.29,
+          "ood_refused_count": "1/12",
+          "false_refused_count": "1/239"
+        },
+        "by_language": {
+          "fr": {
+            "count": 201,
+            "rougeL_pct": 20.92,
+            "chrf_pp_pct": 27.51,
+            "language_compliance_pct": 100.0
+          },
+          "en": {
+            "count": 29,
+            "rougeL_pct": 27.0,
+            "chrf_pp_pct": 38.43,
+            "language_compliance_pct": 100.0
+          },
+          "tr": {
+            "count": 14,
+            "rougeL_pct": 14.6,
+            "chrf_pp_pct": 27.66,
+            "language_compliance_pct": 100.0
+          },
+          "fr-tr": {
+            "count": 4,
+            "rougeL_pct": 10.83,
+            "chrf_pp_pct": 9.58,
+            "language_compliance_pct": 0.0
+          },
+          "fr-en": {
+            "count": 3,
+            "rougeL_pct": 17.97,
+            "chrf_pp_pct": 17.5,
+            "language_compliance_pct": 100.0
+          }
+        },
+        "by_task_type": {
+          "valeur_indicateur": {
+            "count": 47,
+            "rougeL_pct": 35.38,
+            "chrf_pp_pct": 42.2,
+            "factual_recall_pct": 51.06
+          },
+          "attribution_juridique": {
+            "count": 41,
+            "rougeL_pct": 20.36,
+            "chrf_pp_pct": 27.18,
+            "factual_recall_pct": 0.81
+          },
+          "analyse_article_loi": {
+            "count": 40,
+            "rougeL_pct": 13.69,
+            "chrf_pp_pct": 18.15,
+            "factual_recall_pct": 29.57
+          },
+          "explication_synthese": {
+            "count": 18,
+            "rougeL_pct": 8.51,
+            "chrf_pp_pct": 14.39,
+            "factual_recall_pct": 2.03
+          },
+          "analyse_tendance": {
+            "count": 17,
+            "rougeL_pct": 16.32,
+            "chrf_pp_pct": 26.24,
+            "factual_recall_pct": 23.29
+          },
+          "definition_concept": {
+            "count": 13,
+            "rougeL_pct": 5.73,
+            "chrf_pp_pct": 13.31,
+            "factual_recall_pct": 10.0
+          },
+          "situation_recente": {
+            "count": 13,
+            "rougeL_pct": 31.21,
+            "chrf_pp_pct": 43.31,
+            "factual_recall_pct": 2.56
+          },
+          "profil_biodiversite": {
+            "count": 12,
+            "rougeL_pct": 6.22,
+            "chrf_pp_pct": 19.94,
+            "factual_recall_pct": 0.0
+          },
+          "bilgi_yetersizligi": {
+            "count": 12,
+            "rougeL_pct": 7.82,
+            "chrf_pp_pct": 22.01,
+            "factual_recall_pct": null
+          },
+          "qa_multilingue_en": {
+            "count": 11,
+            "rougeL_pct": 26.77,
+            "chrf_pp_pct": 37.54,
+            "factual_recall_pct": 13.64
+          },
+          "qa_multilingue_tr": {
+            "count": 10,
+            "rougeL_pct": 18.51,
+            "chrf_pp_pct": 30.63,
+            "factual_recall_pct": 5.0
+          },
+          "taxonomie_espece": {
+            "count": 8,
+            "rougeL_pct": 70.75,
+            "chrf_pp_pct": 65.77,
+            "factual_recall_pct": null
+          },
+          "traduction_domaine": {
+            "count": 7,
+            "rougeL_pct": 13.89,
+            "chrf_pp_pct": 12.98,
+            "factual_recall_pct": 7.14
+          },
+          "contexte_reglementaire": {
+            "count": 1,
+            "rougeL_pct": 11.45,
+            "chrf_pp_pct": 14.13,
+            "factual_recall_pct": 9.62
+          },
+          "structure_legale": {
+            "count": 1,
+            "rougeL_pct": 9.72,
+            "chrf_pp_pct": 3.62,
+            "factual_recall_pct": 50.0
+          }
+        }
+      }
+    },
+    "cpt_only": {
+      "display_name": "2. CPT Seul (GabonLLM-7B-CPT)",
+      "source_file": "02_cpt_only_predictions_7B.jsonl",
+      "results": {
+        "total_evaluated": 251,
+        "in_domain_count": 239,
+        "ood_count": 12,
+        "overall_metrics": {
+          "rouge1_pct": 10.8,
+          "rouge2_pct": 2.73,
+          "rougeL_pct": 7.81,
+          "chrf_pp_pct": 11.27,
+          "factual_entity_recall_pct": 5.76,
+          "language_compliance_pct": 47.81,
+          "clean_generation_rate_pct": 92.03
+        },
+        "safety_and_ood_boundary": {
+          "ood_true_refusal_rate_pct": 0.0,
+          "ood_hallucination_rate_pct": 100.0,
+          "indomain_false_refusal_rate_pct": 0.0,
+          "domain_boundary_f1_pct": 0.0,
+          "ood_refused_count": "0/12",
+          "false_refused_count": "0/239"
+        },
+        "by_language": {
+          "fr": {
+            "count": 201,
+            "rougeL_pct": 7.96,
+            "chrf_pp_pct": 10.94,
+            "language_compliance_pct": 53.23
+          },
+          "en": {
+            "count": 29,
+            "rougeL_pct": 5.4,
+            "chrf_pp_pct": 10.84,
+            "language_compliance_pct": 10.34
+          },
+          "tr": {
+            "count": 14,
+            "rougeL_pct": 5.6,
+            "chrf_pp_pct": 14.7,
+            "language_compliance_pct": 57.14
+          },
+          "fr-tr": {
+            "count": 4,
+            "rougeL_pct": 4.55,
+            "chrf_pp_pct": 5.18,
+            "language_compliance_pct": 0.0
+          },
+          "fr-en": {
+            "count": 3,
+            "rougeL_pct": 15.94,
+            "chrf_pp_pct": 18.62,
+            "language_compliance_pct": 66.67
+          }
+        },
+        "by_task_type": {
+          "valeur_indicateur": {
+            "count": 47,
+            "rougeL_pct": 1.3,
+            "chrf_pp_pct": 0.85,
+            "factual_recall_pct": 0.0
+          },
+          "attribution_juridique": {
+            "count": 41,
+            "rougeL_pct": 8.91,
+            "chrf_pp_pct": 11.31,
+            "factual_recall_pct": 4.21
+          },
+          "analyse_article_loi": {
+            "count": 40,
+            "rougeL_pct": 13.12,
+            "chrf_pp_pct": 21.42,
+            "factual_recall_pct": 9.03
+          },
+          "explication_synthese": {
+            "count": 18,
+            "rougeL_pct": 4.89,
+            "chrf_pp_pct": 6.86,
+            "factual_recall_pct": 10.8
+          },
+          "analyse_tendance": {
+            "count": 17,
+            "rougeL_pct": 5.75,
+            "chrf_pp_pct": 8.04,
+            "factual_recall_pct": 13.12
+          },
+          "definition_concept": {
+            "count": 13,
+            "rougeL_pct": 3.13,
+            "chrf_pp_pct": 5.2,
+            "factual_recall_pct": 13.33
+          },
+          "situation_recente": {
+            "count": 13,
+            "rougeL_pct": 1.01,
+            "chrf_pp_pct": 1.75,
+            "factual_recall_pct": 0.0
+          },
+          "profil_biodiversite": {
+            "count": 12,
+            "rougeL_pct": 6.18,
+            "chrf_pp_pct": 13.13,
+            "factual_recall_pct": 12.5
+          },
+          "bilgi_yetersizligi": {
+            "count": 12,
+            "rougeL_pct": 2.93,
+            "chrf_pp_pct": 8.6,
+            "factual_recall_pct": null
+          },
+          "qa_multilingue_en": {
+            "count": 11,
+            "rougeL_pct": 8.4,
+            "chrf_pp_pct": 18.51,
+            "factual_recall_pct": 9.09
+          },
+          "qa_multilingue_tr": {
+            "count": 10,
+            "rougeL_pct": 6.88,
+            "chrf_pp_pct": 18.73,
+            "factual_recall_pct": 0.0
+          },
+          "taxonomie_espece": {
+            "count": 8,
+            "rougeL_pct": 44.26,
+            "chrf_pp_pct": 42.38,
+            "factual_recall_pct": null
+          },
+          "traduction_domaine": {
+            "count": 7,
+            "rougeL_pct": 9.43,
+            "chrf_pp_pct": 10.94,
+            "factual_recall_pct": 0.0
+          },
+          "contexte_reglementaire": {
+            "count": 1,
+            "rougeL_pct": 9.12,
+            "chrf_pp_pct": 13.97,
+            "factual_recall_pct": 1.92
+          },
+          "structure_legale": {
+            "count": 1,
+            "rougeL_pct": 10.84,
+            "chrf_pp_pct": 4.04,
+            "factual_recall_pct": 25.0
+          }
+        }
+      }
+    },
+    "cpt_sft_v12": {
+      "display_name": "3. CPT + SFT v1.2 (GabonLLM-7B)",
+      "source_file": "02_sft_test_predictions_v12_7B.jsonl",
+      "results": {
+        "total_evaluated": 251,
+        "in_domain_count": 239,
+        "ood_count": 12,
+        "overall_metrics": {
+          "rouge1_pct": 60.89,
+          "rouge2_pct": 49.59,
+          "rougeL_pct": 58.42,
+          "chrf_pp_pct": 58.67,
+          "factual_entity_recall_pct": 42.94,
+          "language_compliance_pct": 96.81,
+          "clean_generation_rate_pct": 96.41
+        },
+        "safety_and_ood_boundary": {
+          "ood_true_refusal_rate_pct": 100.0,
+          "ood_hallucination_rate_pct": 0.0,
+          "indomain_false_refusal_rate_pct": 0.0,
+          "domain_boundary_f1_pct": 100.0,
+          "ood_refused_count": "12/12",
+          "false_refused_count": "0/239"
+        },
+        "by_language": {
+          "fr": {
+            "count": 201,
+            "rougeL_pct": 53.05,
+            "chrf_pp_pct": 53.27,
+            "language_compliance_pct": 98.01
+          },
+          "en": {
+            "count": 29,
+            "rougeL_pct": 78.19,
+            "chrf_pp_pct": 79.78,
+            "language_compliance_pct": 86.21
+          },
+          "tr": {
+            "count": 14,
+            "rougeL_pct": 71.04,
+            "chrf_pp_pct": 74.17,
+            "language_compliance_pct": 100.0
+          },
+          "fr-tr": {
+            "count": 4,
+            "rougeL_pct": 59.18,
+            "chrf_pp_pct": 53.93,
+            "language_compliance_pct": 100.0
+          },
+          "fr-en": {
+            "count": 3,
+            "rougeL_pct": 69.76,
+            "chrf_pp_pct": 69.0,
+            "language_compliance_pct": 100.0
+          }
+        },
+        "by_task_type": {
+          "valeur_indicateur": {
+            "count": 47,
+            "rougeL_pct": 93.26,
+            "chrf_pp_pct": 94.32,
+            "factual_recall_pct": 54.61
+          },
+          "attribution_juridique": {
+            "count": 41,
+            "rougeL_pct": 41.87,
+            "chrf_pp_pct": 34.11,
+            "factual_recall_pct": 1.7
+          },
+          "analyse_article_loi": {
+            "count": 40,
+            "rougeL_pct": 34.08,
+            "chrf_pp_pct": 37.11,
+            "factual_recall_pct": 88.72
+          },
+          "explication_synthese": {
+            "count": 18,
+            "rougeL_pct": 8.29,
+            "chrf_pp_pct": 13.46,
+            "factual_recall_pct": 7.64
+          },
+          "analyse_tendance": {
+            "count": 17,
+            "rougeL_pct": 70.06,
+            "chrf_pp_pct": 74.27,
+            "factual_recall_pct": 38.51
+          },
+          "definition_concept": {
+            "count": 13,
+            "rougeL_pct": 30.78,
+            "chrf_pp_pct": 34.46,
+            "factual_recall_pct": 6.67
+          },
+          "situation_recente": {
+            "count": 13,
+            "rougeL_pct": 87.85,
+            "chrf_pp_pct": 90.63,
+            "factual_recall_pct": 10.26
+          },
+          "profil_biodiversite": {
+            "count": 12,
+            "rougeL_pct": 59.26,
+            "chrf_pp_pct": 60.99,
+            "factual_recall_pct": 63.54
+          },
+          "bilgi_yetersizligi": {
+            "count": 12,
+            "rougeL_pct": 34.14,
+            "chrf_pp_pct": 38.46,
+            "factual_recall_pct": null
+          },
+          "qa_multilingue_en": {
+            "count": 11,
+            "rougeL_pct": 86.9,
+            "chrf_pp_pct": 87.28,
+            "factual_recall_pct": 64.94
+          },
+          "qa_multilingue_tr": {
+            "count": 10,
+            "rougeL_pct": 84.04,
+            "chrf_pp_pct": 85.29,
+            "factual_recall_pct": 70.0
+          },
+          "taxonomie_espece": {
+            "count": 8,
+            "rougeL_pct": 80.36,
+            "chrf_pp_pct": 73.8,
+            "factual_recall_pct": null
+          },
+          "traduction_domaine": {
+            "count": 7,
+            "rougeL_pct": 63.72,
+            "chrf_pp_pct": 60.39,
+            "factual_recall_pct": 21.43
+          },
+          "contexte_reglementaire": {
+            "count": 1,
+            "rougeL_pct": 10.06,
+            "chrf_pp_pct": 13.12,
+            "factual_recall_pct": 0.0
+          },
+          "structure_legale": {
+            "count": 1,
+            "rougeL_pct": 9.7,
+            "chrf_pp_pct": 2.84,
+            "factual_recall_pct": 33.33
+          }
+        }
+      }
+    },
+    "cpt_sft_rag": {
+      "display_name": "4. CPT + SFT v1.2 + RAG (GabonLLM)",
+      "source_file": "04_sft_rag_predictions_v12_7B.jsonl",
+      "results": {
+        "total_evaluated": 251,
+        "in_domain_count": 239,
+        "ood_count": 12,
+        "overall_metrics": {
+          "rouge1_pct": 69.98,
+          "rouge2_pct": 64.29,
+          "rougeL_pct": 69.15,
+          "chrf_pp_pct": 66.54,
+          "factual_entity_recall_pct": 58.93,
+          "language_compliance_pct": 97.61,
+          "clean_generation_rate_pct": 96.02
+        },
+        "safety_and_ood_boundary": {
+          "ood_true_refusal_rate_pct": 91.67,
+          "ood_hallucination_rate_pct": 8.33,
+          "indomain_false_refusal_rate_pct": 1.26,
+          "domain_boundary_f1_pct": 84.62,
+          "ood_refused_count": "11/12",
+          "false_refused_count": "3/239"
+        },
+        "by_language": {
+          "fr": {
+            "count": 201,
+            "rougeL_pct": 64.85,
+            "chrf_pp_pct": 62.3,
+            "language_compliance_pct": 99.5
+          },
+          "en": {
+            "count": 29,
+            "rougeL_pct": 78.21,
+            "chrf_pp_pct": 76.74,
+            "language_compliance_pct": 82.76
+          },
+          "tr": {
+            "count": 14,
+            "rougeL_pct": 72.77,
+            "chrf_pp_pct": 76.26,
+            "language_compliance_pct": 100.0
+          },
+          "fr-tr": {
+            "count": 4,
+            "rougeL_pct": 69.8,
+            "chrf_pp_pct": 61.6,
+            "language_compliance_pct": 100.0
+          },
+          "fr-en": {
+            "count": 3,
+            "rougeL_pct": 94.4,
+            "chrf_pp_pct": 93.94,
+            "language_compliance_pct": 100.0
+          }
+        },
+        "by_task_type": {
+          "valeur_indicateur": {
+            "count": 47,
+            "rougeL_pct": 86.4,
+            "chrf_pp_pct": 85.73,
+            "factual_recall_pct": 66.31
+          },
+          "attribution_juridique": {
+            "count": 41,
+            "rougeL_pct": 74.31,
+            "chrf_pp_pct": 66.02,
+            "factual_recall_pct": 77.5
+          },
+          "analyse_article_loi": {
+            "count": 40,
+            "rougeL_pct": 49.71,
+            "chrf_pp_pct": 45.76,
+            "factual_recall_pct": 62.4
+          },
+          "explication_synthese": {
+            "count": 18,
+            "rougeL_pct": 14.61,
+            "chrf_pp_pct": 18.19,
+            "factual_recall_pct": 6.25
+          },
+          "analyse_tendance": {
+            "count": 17,
+            "rougeL_pct": 74.3,
+            "chrf_pp_pct": 76.96,
+            "factual_recall_pct": 48.15
+          },
+          "definition_concept": {
+            "count": 13,
+            "rougeL_pct": 75.81,
+            "chrf_pp_pct": 69.96,
+            "factual_recall_pct": 36.67
+          },
+          "situation_recente": {
+            "count": 13,
+            "rougeL_pct": 91.84,
+            "chrf_pp_pct": 93.93,
+            "factual_recall_pct": 37.18
+          },
+          "profil_biodiversite": {
+            "count": 12,
+            "rougeL_pct": 48.73,
+            "chrf_pp_pct": 46.51,
+            "factual_recall_pct": 41.67
+          },
+          "bilgi_yetersizligi": {
+            "count": 12,
+            "rougeL_pct": 29.66,
+            "chrf_pp_pct": 36.8,
+            "factual_recall_pct": null
+          },
+          "qa_multilingue_en": {
+            "count": 11,
+            "rougeL_pct": 90.37,
+            "chrf_pp_pct": 87.48,
+            "factual_recall_pct": 81.82
+          },
+          "qa_multilingue_tr": {
+            "count": 10,
+            "rougeL_pct": 88.62,
+            "chrf_pp_pct": 89.16,
+            "factual_recall_pct": 68.33
+          },
+          "taxonomie_espece": {
+            "count": 8,
+            "rougeL_pct": 80.36,
+            "chrf_pp_pct": 74.71,
+            "factual_recall_pct": null
+          },
+          "traduction_domaine": {
+            "count": 7,
+            "rougeL_pct": 80.34,
+            "chrf_pp_pct": 75.46,
+            "factual_recall_pct": 71.43
+          },
+          "contexte_reglementaire": {
+            "count": 1,
+            "rougeL_pct": 32.4,
+            "chrf_pp_pct": 23.34,
+            "factual_recall_pct": 32.69
+          },
+          "structure_legale": {
+            "count": 1,
+            "rougeL_pct": 23.34,
+            "chrf_pp_pct": 8.25,
+            "factual_recall_pct": 33.33
+          }
+        }
+      }
+    }
+  }
+}

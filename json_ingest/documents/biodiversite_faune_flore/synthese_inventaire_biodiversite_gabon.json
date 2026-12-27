@@ -1,0 +1,8 @@
+{
+  "category": "biodiversite_faune_flore",
+  "title": "Synthèse de l'Inventaire National de la Biodiversité et des Mammifères du Gabon (242 Espèces)",
+  "reference": "Inventaire GabonLLM / UICN / CITES / FSC Gabon",
+  "source": "Base de Données Biodiversité GabonLLM (all_species.json)",
+  "year": 2025,
+  "text": "L'inventaire scientifique GabonLLM recense 242 espèces animales et végétales documentées au Gabon, dont 101 espèces de mammifères (classe Mammalia), 37 espèces d'oiseaux (Aves), 37 espèces d'amphibiens (Amphibia), 26 espèces de reptiles (Reptilia), 15 espèces d'arachnides, 10 espèces de plantes, 8 coraux et 6 poissons cartilagineux. Parmi ces 242 espèces, 6 sont classées En danger critique d'extinction (CR, dont Gorilla gorilla et Loxodonta cyclotis), 8 En danger (EN, dont Pan troglodytes) et 18 Vulnérables (VU, dont Panthera pardus, la Panthère/Léopard symbole des armoiries du Gabon). Le Gabon abrite une forêt équatoriale couvrant la majeure partie du territoire et 13 parcs nationaux gérés par l'ANPN (Loango, Lopé, Ivindo, Minkébé, Pongara, etc.)."
+}

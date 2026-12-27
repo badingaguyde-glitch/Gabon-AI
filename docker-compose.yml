@@ -1,0 +1,23 @@
+# ==============================================================================
+# docker-compose.yml — Déploiement Reproductible GabonLLM (API + UI + RAG)
+# ==============================================================================
+services:
+  gabonllm-portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gabonllm-portal
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-gabonllm}
+      - GABONLLM_REMOTE_URL=${GABONLLM_REMOTE_URL:-}
+    volumes:
+      # Persistance à chaud de la base vectorielle ChromaDB, de l'index BM25 et du dossier d'ingestion JSON
+      - ./rag/chroma_db:/app/rag/chroma_db
+      - ./rag/bm25_index.json:/app/rag/bm25_index.json
+      - ./rag/knowledge_chunks.jsonl:/app/rag/knowledge_chunks.jsonl
+      - ./json_ingest/documents:/app/json_ingest/documents
+      - ./json_ingest/ingested_registry.json:/app/json_ingest/ingested_registry.json
+    restart: unless-stopped

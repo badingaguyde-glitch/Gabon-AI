@@ -86,3 +86,13 @@ Tespit edilen 4 küçük anlatım kusuru v1.0 sürümünde düzeltilmiştir.
 
 ## Veri Ayrımı ve Veri Sızıntısını Önleme
 Instruction seti oluşturulurken, **Corpus test kümesinde yer alan dokümanlardan çıkarılan örnekler eğitim kümesine kesinlikle dahil edilmemiştir**. Böylece değerlendirme sırasında modelin daha önce ezberlediği bilgiyi tekrar etmesi (data leakage) engellenmiştir.
+
+---
+
+## Gelecek Sürüm Planı: Instruction Dataset v2.0 (Açık Uçlu Çıkarım ve Doğal Diyalog)
+SFT v1.2 ile elde edilen yüksek yapısal doğruluk ve `%100` alan dışı ret güvenliğini koruyarak, modelin **Gabon hakkındaki her türlü açık uçlu, serbest veya örtük soruya** yanıt verebilmesi için `Instruction Dataset v2.0` (`8.000–12.000` örnek) aşağıdaki dört yeni görev ailesiyle genişletilecektir:
+
+1. **Bağlamdan Açık Çıkarım (`reading_comprehension_rag`)**: Corpus'taki tarihsel, hukuki ve ekonomik pasajlar verilerek *"Neden?", "Özetle", "Karşılaştır", "Bu metne göre nasıl yorumlanır?"* biçiminde açık uçlu RAG çıkarım görevleri.
+2. **Genel ve Serbest Gabon Soru-Cevapları (`open_gabon_qa`)**: Sabit şablonlara bağlı kalmayan coğrafya, kültür, diller, kurumlar ve güncel siyaset soruları.
+3. **Dürüst Kısmi Yanıt (`partial_honest_answer`)**: Modelin Gabon içi bir soruda eksik bilgi gördüğünde katı ret vermek yerine, elindeki bağlamdan çıkarabildiği tüm olguları sunup yalnızca eksik noktayı belirtmesini öğreten örnekler (`bilgi_yetersizligi` sınıfı yalnızca Gabon dışı sorulara ayrılır).
+4. **Doğal Konuşma ve Akıl Yürütme Becerisi (`general_conversational_dexterity`, %15–20)**: `FR / EN / TR` dillerinde doğal diyalog, yeniden ifade etme ve genel mantık akışı örnekleri (veya `Qwen2.5-7B-Instruct` tabanı üzerinden eğitim seçeneği).

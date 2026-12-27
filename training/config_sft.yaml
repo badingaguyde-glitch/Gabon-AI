@@ -1,0 +1,66 @@
+# ==============================================================================
+# Étape 2 (v1.2) — Configuration Supervised Fine-Tuning (SFT / QLoRA) — GabonLLM
+# Gabarit natif Base (### Système / ### Utilisateur / ### Assistant + <|endoftext|>)
+# Alignement instructionnel, refus hors-domaine équilibré & Multilingue (FR/EN/TR)
+# ==============================================================================
+
+project:
+  name: "GabonLLM"
+  stage: "02_SFT_QLoRA_v1.2"
+  wandb_project: "GabonLLM"
+  wandb_run_name: "02-sft-v1.2-qwen2.5-7b-gabon-multilingual"
+  random_seed: 42
+
+model:
+  cpt_merged_dir: "/content/drive/MyDrive/GabonLLM/models/GabonLLM-7B-CPT-Merged16bit"
+  cpt_adapter_dir: "/content/drive/MyDrive/GabonLLM/models/GabonLLM-7B-CPT-LoRA"
+  base_fallback_model: "unsloth/Qwen2.5-7B-bnb-4bit"
+  prompt_format: "gabonllm-base-eos"
+  eos_token: "<|endoftext|>"
+  max_seq_length: 2048
+  load_in_4bit: true
+  train_on_responses_only: true
+
+data:
+  train_file: "training/data/sft_train.jsonl"
+  validation_file: "training/data/sft_val.jsonl"
+  test_file: "training/data/sft_test.jsonl"
+  expected_manifest_version: "1.2-base-eos-balanced"
+
+lora:
+  r: 32
+  lora_alpha: 32
+  lora_dropout: 0.0
+  bias: "none"
+  use_gradient_checkpointing: "unsloth"
+  use_rslora: true
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  drive_root: "/content/drive/MyDrive/GabonLLM"
+  checkpoint_dir: "/content/drive/MyDrive/GabonLLM/checkpoints/02_sft_qwen25_v12"
+  final_adapter_dir: "/content/drive/MyDrive/GabonLLM/models/GabonLLM-7B-Instruct-v1.2-LoRA"
+  gguf_output_dir: "/content/drive/MyDrive/GabonLLM/models/GabonLLM-7B-Instruct-v1.2-GGUF"
+  gguf_quantization: "q4_k_m"
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 1.5e-4
+  weight_decay: 0.01
+  warmup_steps: 45
+  lr_scheduler_type: "cosine"
+  optim: "adamw_8bit"
+  logging_steps: 10
+  eval_strategy: "steps"
+  eval_steps: 100
+  save_strategy: "steps"
+  save_steps: 100
+  save_total_limit: 2

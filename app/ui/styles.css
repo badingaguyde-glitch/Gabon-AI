@@ -1,0 +1,1818 @@
+/* ==========================================================================
+   GabonLLM — Feuille de Style Institutionnelle (Armoiries 1963 & Panthère Noire)
+   Source de vérité : D:/Bitirme-Projesi/DESIGN.md
+   Zéro violet/lavande, transitions explicites, contraste AAA/AA, bords égaux.
+   ========================================================================== */
+
+:root {
+  --panther-obsidian: #101311;
+  --panther-charcoal: #191e1b;
+  --panther-surface: #212824;
+  --panther-border: #2f3832;
+
+  --primary-sinople: #0d5237;
+  --primary-sinople-hover: #093d29;
+  --sinople-soft: #e4f1ec;
+
+  --flag-green: #009e60;
+  --flag-gold: #fcd116;
+  --flag-blue: #3a75c4;
+
+  --heraldic-gold: #c8961e;
+  --heraldic-gold-bright: #f2c641;
+  --heraldic-gold-ink: #7d5804;
+  --heraldic-gold-soft: #f7efd8;
+
+  --heraldic-azur: #1d569e;
+  --heraldic-azur-soft: #e8f0fa;
+
+  --bg-canvas: #faf8f2;
+  --bg-surface-1: #f2efe6;
+  --bg-surface-2: #e7e3d6;
+  --bg-surface-white: #ffffff;
+
+  --ink: #131614;
+  --ink-muted: #4e5450;
+  --ink-subtle: #6d736f;
+
+  --on-dark: #f7f5ee;
+  --on-dark-muted: #c7cbc3;
+
+  --hairline: #d6d1c2;
+  --hairline-strong: #b8b19f;
+
+  --danger: #a12222;
+  --danger-soft: #fbeaea;
+
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --container-max: 1380px;
+  --gutter: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+  scroll-margin-top: 96px;
+}
+
+p {
+  margin: 0;
+}
+
+code,
+pre,
+.num-col,
+.kpi-value,
+.panther-pill-metrics,
+.sources-count-pill,
+.score-chip {
+  font-variant-numeric: tabular-nums;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(13, 82, 55, 0.14);
+}
+
+/* Lien d'évitement clavier */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background-color: var(--flag-gold);
+  color: var(--panther-obsidian);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--panther-obsidian);
+  outline-offset: 2px;
+}
+
+/* Conteneur à bords strictement égaux (Equal left & right content edges) */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Filet tricolore souverain */
+.tricolor-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 4px;
+  width: 100%;
+}
+
+.tricolor-sinople {
+  background-color: var(--flag-green);
+}
+
+.tricolor-or {
+  background-color: var(--flag-gold);
+}
+
+.tricolor-azur {
+  background-color: var(--flag-blue);
+}
+
+/* ==========================================================================
+   En-tête Institutionnel Noir Panthère (Masthead)
+   ========================================================================== */
+
+.masthead {
+  background-color: var(--panther-obsidian);
+  color: var(--on-dark);
+  border-bottom: 1px solid rgba(200, 150, 30, 0.42);
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 18px;
+}
+
+.brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.crest-medallion {
+  flex-shrink: 0;
+  width: 82px;
+  height: 82px;
+  border-radius: var(--radius-lg);
+  background-color: #fbf9f3;
+  border: 2px solid var(--heraldic-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.crest-medallion img {
+  display: block;
+  width: 68px;
+  height: 66px;
+  object-fit: contain;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.republic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--heraldic-gold-bright);
+  margin-bottom: 3px;
+}
+
+.republic-kicker img {
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.masthead h1 {
+  color: var(--on-dark);
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.motto-badge {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(242, 198, 65, 0.14);
+  border: 1px solid rgba(242, 198, 65, 0.45);
+  color: var(--heraldic-gold-bright);
+}
+
+.brand-subtitle {
+  font-size: 13.5px;
+  color: var(--on-dark-muted);
+  margin-top: 4px;
+}
+
+.motto-inline {
+  color: var(--heraldic-gold-bright);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.masthead-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.panther-shield-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--panther-charcoal);
+  border: 1px solid var(--panther-border);
+}
+
+.panther-emblem-mini {
+  flex-shrink: 0;
+  display: block;
+}
+
+.panther-pill-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.panther-pill-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--heraldic-gold-bright);
+}
+
+.panther-pill-metrics {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--on-dark);
+}
+
+.btn-endpoint {
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(242, 198, 65, 0.48);
+  background-color: var(--panther-surface);
+  color: var(--on-dark);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.btn-endpoint:hover {
+  background-color: #2b342f;
+  border-color: var(--heraldic-gold-bright);
+}
+
+.btn-endpoint:active {
+  transform: translateY(1px);
+}
+
+.btn-endpoint:focus-visible,
+.tab-link:focus-visible,
+.site-footer a:focus-visible {
+  outline: 2px solid var(--flag-gold);
+  outline-offset: 2px;
+}
+
+/* Barre d'onglets */
+.nav-band {
+  background-color: var(--panther-charcoal);
+  border-top: 1px solid var(--panther-border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.primary-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.primary-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  color: var(--on-dark-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.tab-link:hover {
+  color: var(--on-dark);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.tab-link.is-active {
+  color: var(--heraldic-gold-bright);
+  border-bottom-color: var(--flag-gold);
+  background-color: rgba(242, 198, 65, 0.07);
+}
+
+.active-engine-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background-color: rgba(0, 158, 96, 0.16);
+  border: 1px solid rgba(0, 158, 96, 0.45);
+  color: #8cf0c4;
+  white-space: nowrap;
+}
+
+/* Tiroir Endpoint GPU */
+.endpoint-drawer {
+  background-color: var(--bg-surface-2);
+  border-bottom: 1px solid var(--hairline-strong);
+  padding-block: 16px;
+  overscroll-behavior: contain;
+}
+
+.endpoint-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.endpoint-field {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.endpoint-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.endpoint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.endpoint-hint {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Ruban Héraldique Panthère Noire */
+.heraldic-ribbon {
+  background-color: var(--bg-surface-1);
+  border-bottom: 1px solid var(--hairline);
+  padding-block: 12px;
+}
+
+.heraldic-ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.heraldic-ribbon-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  min-width: 0;
+}
+
+.heraldic-tag {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background-color: var(--panther-obsidian);
+  color: var(--heraldic-gold-bright);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.btn-panther-action {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--panther-obsidian);
+  background-color: var(--panther-obsidian);
+  color: var(--heraldic-gold-bright);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+
+.btn-panther-action:hover {
+  background-color: #242b27;
+}
+
+.btn-panther-action:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   Espace de Travail & Boutons Communs
+   ========================================================================== */
+
+.main-workspace {
+  flex: 1;
+  padding-block: 26px 44px;
+  scroll-margin-top: 24px;
+}
+
+.tab-panel[hidden] {
+  display: none !important;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panel-header h2 {
+  font-size: 23px;
+  line-height: 1.24;
+}
+
+.panel-lead {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* Boutons & États Focus */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-gold-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.btn-primary {
+  background-color: var(--primary-sinople);
+  color: #faf8f2;
+  border: 1px solid var(--primary-sinople);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-sinople-hover);
+  border-color: var(--primary-sinople-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface-white);
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-surface-2);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--hairline);
+  padding-inline: 13px;
+  font-size: 13px;
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-surface-2);
+  color: var(--ink);
+}
+
+.btn-gold-solid {
+  background-color: var(--flag-gold);
+  color: var(--panther-obsidian);
+  border: 1px solid var(--heraldic-gold);
+  font-weight: 700;
+}
+
+.btn-gold-solid:hover {
+  background-color: #ffe047;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-ghost:active,
+.btn-gold-solid:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary-sinople);
+  outline-offset: 2px;
+}
+
+.panther-spotlight-card button:focus-visible,
+.ood-shield-card button:focus-visible {
+  outline: 2px solid var(--flag-gold);
+  outline-offset: 3px;
+}
+
+/* Champs de formulaires & Select explicite (sécurité mode sombre Windows) */
+input[type="text"],
+input[type="search"],
+input[type="url"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-surface-white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.45;
+  transition: border-color 150ms ease;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #131614;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   VUE 1 : Console Dialogue & Inspecteur RAG
+   ========================================================================== */
+
+.chat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 24px;
+  align-items: start;
+}
+
+.chat-column,
+.inspector-column {
+  min-width: 0;
+}
+
+.rag-controls-card {
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) minmax(190px, 1.25fr) 126px;
+  gap: 12px;
+  padding: 14px;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.control-item > label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.control-toggle {
+  justify-content: center;
+  padding-right: 10px;
+  border-right: 1px solid var(--hairline);
+}
+
+.switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.switch-label input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.switch-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--hairline-strong);
+  flex-shrink: 0;
+  transition: background-color 160ms ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 160ms ease;
+}
+
+.switch-label input:checked + .switch-track {
+  background-color: var(--primary-sinople);
+}
+
+.switch-label input:checked + .switch-track::after {
+  transform: translateX(20px);
+}
+
+.switch-label input:focus-visible + .switch-track {
+  outline: 2px solid var(--primary-sinople);
+  outline-offset: 2px;
+}
+
+.switch-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.switch-copy strong {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.switch-copy small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Puces de questions rapides */
+.prompt-chips-block {
+  margin-bottom: 14px;
+}
+
+.chips-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.prompt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prompt-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-surface-white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.prompt-chip:hover {
+  background-color: var(--sinople-soft);
+  border-color: var(--primary-sinople);
+}
+
+.prompt-chip.chip-gold {
+  background-color: var(--heraldic-gold-soft);
+  border-color: var(--heraldic-gold);
+  color: #4f3702;
+}
+
+.prompt-chip.chip-gold:hover {
+  background-color: #f3e3b8;
+}
+
+.prompt-chip.chip-guard {
+  background-color: var(--panther-obsidian);
+  border-color: var(--panther-obsidian);
+  color: var(--heraldic-gold-bright);
+}
+
+.prompt-chip.chip-guard:hover {
+  background-color: #252c28;
+}
+
+/* Fil de conversation */
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 300px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: 16px;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.msg-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-surface-white);
+  overflow-wrap: break-word;
+}
+
+.msg-user {
+  background-color: var(--sinople-soft);
+  border-color: #b7d7c8;
+  margin-left: 28px;
+}
+
+.msg-assistant {
+  border-left: 4px solid var(--primary-sinople);
+}
+
+.msg-assistant.is-ood-guard {
+  background-color: var(--panther-obsidian);
+  color: var(--on-dark);
+  border-color: var(--heraldic-gold);
+  border-left: 4px solid var(--flag-gold);
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+}
+
+.msg-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.msg-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-surface-1);
+  color: var(--ink-muted);
+}
+
+.msg-assistant.is-ood-guard .msg-badge {
+  background-color: rgba(242, 198, 65, 0.16);
+  color: var(--heraldic-gold-bright);
+}
+
+.msg-body {
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.msg-body p + p {
+  margin-top: 10px;
+}
+
+.composer-card {
+  padding: 16px;
+  background-color: var(--bg-surface-white);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 10px rgba(16, 19, 17, 0.05);
+}
+
+.composer-card:focus-within {
+  border-color: var(--primary-sinople);
+}
+
+.composer-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.composer-tip {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* Inspecteur des Sources & Carte Héraldique */
+.inspector-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inspector-card,
+.heraldic-crest-card {
+  padding: 18px;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+.inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.inspector-header h3 {
+  font-size: 18px;
+}
+
+.sources-count-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-2);
+  color: var(--ink);
+}
+
+.sources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-sources-note {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.source-item {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-white);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--heraldic-gold);
+}
+
+.source-item.cat-bio {
+  border-left-color: var(--flag-green);
+}
+
+.source-item.cat-eco {
+  border-left-color: var(--flag-blue);
+}
+
+.source-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.source-rank {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--primary-sinople);
+}
+
+.score-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-surface-1);
+  color: var(--ink-muted);
+}
+
+.source-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.source-excerpt {
+  font-size: 12.8px;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.source-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.source-cat-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--heraldic-gold-ink);
+}
+
+.btn-link-source {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  min-height: 32px;
+  color: var(--heraldic-azur);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Bouclier Panthère Noire Hors-Domaine */
+.ood-shield-card {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--panther-obsidian);
+  color: var(--on-dark);
+  border: 1px solid var(--heraldic-gold);
+}
+
+.ood-shield-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ood-shield-head strong {
+  color: var(--heraldic-gold-bright);
+  font-size: 14px;
+}
+
+.ood-shield-card p {
+  font-size: 13px;
+  color: var(--on-dark-muted);
+}
+
+/* Carte Héraldique */
+.heraldic-crest-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 12px;
+}
+
+.heraldic-crest-top img {
+  flex-shrink: 0;
+  background-color: #ffffff;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+}
+
+.crest-year {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--heraldic-gold-ink);
+}
+
+.heraldic-crest-top h3 {
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.crest-author {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.heraldic-legend {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.heraldic-legend dt {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.heraldic-legend dd {
+  margin: 2px 0 0;
+  color: var(--ink-muted);
+}
+
+.swatch-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.dot-green {
+  background-color: var(--flag-green);
+}
+
+.dot-gold {
+  background-color: var(--flag-gold);
+  border: 1px solid #8a6206;
+}
+
+.dot-blue {
+  background-color: var(--flag-blue);
+}
+
+/* ==========================================================================
+   VUE 2 : Explorateur Biodiversité & Panthère du Gabon
+   ========================================================================== */
+
+.panther-spotlight-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background-color: var(--panther-obsidian);
+  color: var(--on-dark);
+  border: 1px solid var(--heraldic-gold);
+  margin-bottom: 22px;
+}
+
+.panther-spotlight-emblem {
+  width: 88px;
+  height: 126px;
+  border-radius: var(--radius-md);
+  background-color: var(--panther-charcoal);
+  border: 1px solid rgba(242, 198, 65, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.panther-spotlight-body h3 {
+  color: var(--on-dark);
+  font-size: 21px;
+  margin-block: 8px 6px;
+}
+
+.panther-spotlight-body p {
+  color: var(--on-dark-muted);
+  font-size: 14.5px;
+}
+
+.spotlight-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge-gold,
+.badge-sinople,
+.badge-iucn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+}
+
+.badge-gold {
+  background-color: rgba(242, 198, 65, 0.18);
+  border: 1px solid rgba(242, 198, 65, 0.55);
+  color: var(--heraldic-gold-bright);
+}
+
+.badge-sinople {
+  background-color: rgba(0, 158, 96, 0.22);
+  border: 1px solid rgba(0, 158, 96, 0.55);
+  color: #9df4ce;
+}
+
+.iucn-cr {
+  background-color: #fbe5e5;
+  color: #8f1919;
+  border: 1px solid #e2b0b0;
+}
+
+.iucn-en {
+  background-color: #fdf0df;
+  color: #8a4605;
+  border: 1px solid #e4c298;
+}
+
+.iucn-vu {
+  background-color: #fbf4db;
+  color: #785503;
+  border: 1px solid #dec983;
+}
+
+.iucn-nt,
+.iucn-lc,
+.iucn-dd,
+.iucn-ne {
+  background-color: var(--sinople-soft);
+  color: var(--primary-sinople);
+  border: 1px solid #b5d6c7;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 210px;
+}
+
+.filter-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.filter-grow {
+  flex: 1 1 320px;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.catalog-summary-row {
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.species-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-white);
+  border: 1px solid var(--hairline);
+  transition: border-color 160ms ease, transform 140ms ease;
+}
+
+.species-card:hover {
+  border-color: var(--primary-sinople);
+  transform: translateY(-2px);
+}
+
+.species-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.species-card h3 {
+  font-size: 17px;
+  font-style: italic;
+}
+
+.species-common {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 3px;
+}
+
+.species-meta-list {
+  font-size: 12.8px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   VUE 3 : Traduction & Ingestion JSON
+   ========================================================================== */
+
+.two-col-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.tool-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--hairline);
+}
+
+.tool-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tool-card-header h3 {
+  font-size: 19px;
+}
+
+.stacked-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-row-inline {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-row-inline .form-field {
+  flex: 1 1 200px;
+}
+
+.result-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-white);
+  border: 1px solid var(--hairline);
+  font-size: 14px;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   VUE 4 : Benchmarks Scientifiques & Thèse
+   ========================================================================== */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.kpi-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-white);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-card.kpi-obsidian {
+  background-color: var(--panther-obsidian);
+  border-color: var(--heraldic-gold);
+  color: var(--on-dark);
+}
+
+.kpi-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.kpi-obsidian .kpi-label {
+  color: var(--heraldic-gold-bright);
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.kpi-sinople {
+  color: var(--primary-sinople);
+}
+
+.kpi-gold {
+  color: var(--heraldic-gold-ink);
+}
+
+.kpi-azur {
+  color: var(--heraldic-azur);
+}
+
+.kpi-obsidian .kpi-value {
+  color: var(--on-dark);
+}
+
+.kpi-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.kpi-obsidian .kpi-sub {
+  color: var(--on-dark-muted);
+}
+
+.table-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-white);
+  border: 1px solid var(--hairline);
+  margin-bottom: 22px;
+}
+
+.table-card h3 {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+}
+
+.benchmark-table th {
+  background-color: var(--bg-surface-1);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.benchmark-table .num-col {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.benchmark-table tr.is-best-row {
+  background-color: var(--sinople-soft);
+  font-weight: 700;
+}
+
+.figures-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.figure-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-white);
+  border: 1px solid var(--hairline);
+}
+
+.figure-card.figure-wide {
+  grid-column: 1 / -1;
+}
+
+.figure-card h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.figure-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+}
+
+/* ==========================================================================
+   Fenêtre Modale & Pied de Page
+   ========================================================================== */
+
+.source-modal {
+  width: min(740px, calc(100vw - 32px));
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.source-modal::backdrop {
+  background-color: rgba(16, 19, 17, 0.62);
+}
+
+.source-modal-inner {
+  padding: 20px;
+}
+
+.source-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.source-modal-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.source-modal-body {
+  margin: 0;
+  padding: 14px;
+  max-height: 58vh;
+  overflow-y: auto;
+  background-color: var(--bg-surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.site-footer {
+  background-color: var(--panther-obsidian);
+  color: var(--on-dark-muted);
+  border-top: 2px solid var(--heraldic-gold);
+  padding-block: 20px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand strong {
+  color: var(--on-dark);
+}
+
+.footer-brand p {
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: var(--heraldic-gold-bright);
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsive Design (1024px, 768px, 390x844 Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .chat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rag-controls-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .control-toggle {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .species-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .masthead-inner,
+  .heraldic-ribbon-inner,
+  .two-col-tools,
+  .figures-grid {
+    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .masthead-status {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .active-engine-tag {
+    display: none;
+  }
+
+  .panther-spotlight-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heraldic-ribbon-copy {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-identity {
+    align-items: flex-start;
+  }
+
+  .crest-medallion {
+    width: 66px;
+    height: 66px;
+  }
+
+  .crest-medallion img {
+    width: 54px;
+    height: 52px;
+  }
+
+  .masthead h1 {
+    font-size: 24px;
+  }
+
+  .rag-controls-card,
+  .species-grid,
+  .kpi-grid,
+  .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .composer-footer,
+  .filter-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-gold-solid,
+  .btn-endpoint,
+  .btn-panther-action,
+  .prompt-chip,
+  .tab-link {
+    min-height: 44px;
+  }
+
+  .msg-user {
+    margin-left: 0;
+  }
+}
+
+/* Respect absolu de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

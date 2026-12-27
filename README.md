@@ -198,6 +198,13 @@ python pipeline.py --input-dir data --output-dir .
    - Sadece CPT yapılmış model.
    - CPT + SFT yapılmış alana özel model.
 4. **Uygulama Katmanları**: RAG (vektör arama), ChromaDB vektör veri tabanı, FastAPI REST servisleri ve web arayüzü entegrasyonu tamamlanacak.
+5. **İleri Geliştirme Planı — SFT v2 (Açık Uçlu Çıkarım ve Doğal Diyalog Esnekliği)**:
+   - *Mevcut Sınırlılığın Giderilmesi*: `Qwen2.5-7B-Base` tabanlı SFT v1.2 modeli yapılandırılmış görevlerde (kanun maddeleri, tür profilleri, Dünya Bankası göstergeleri) yüksek başarı elde etse de, şablon dışı açık uçlu veya örtük Gabon sorularında aşırı ihtiyatlı ret/liste kalıplarına dönebilmektedir.
+   - *SFT v2 Veri Genişletmesi (`8.000–12.000` örnek)*: Mevcut `GabonLLM-7B-CPT-LoRA` temeli korunarak eğitim kümesine şu dört yeni görev ailesi eklenecektir:
+     1. **Bağlamdan Okuduğunu Anlama ve Örtük Çıkarım (*Reading Comprehension*)**: Rastgele corpus pasajları üzerinden *"Neden?", "Özetle", "Karşılaştır", "Bu metinden ne çıkarılabilir?"* türü açık uçlu RAG soruları (~2.000 örnek).
+     2. **Geniş Kapsamlı Açık Gabon Diyalogları**: Coğrafya, diller, kültür, tarih ve ekonomi üzerine serbest anlatımlı soru-cevaplar.
+     3. **İkili Ret Yerine "Dürüst Kısmi Yanıt" Politikası**: `bilgi_yetersizligi` katı reddinin yalnızca Gabon dışı (`BIST 100`, yabancı ülkeler vb.) sorulara sınırlandırılması; Gabon içi sorularda eldeki bağlamın sunduğu tüm bilginin sentezlenip eksik kısmın ayrıca belirtilmesi.
+     4. **Çok Dilli Genel Konuşma Becerisi (%15–20)**: `FR / EN / TR` dillerinde doğal diyalog, yeniden ifade etme ve akıl yürütme örneklerinin eklenmesi (alternatif olarak doğrudan `Qwen2.5-7B-Instruct` tabanından başlanarak konuşma akıcılığının korunması).
 
 ---
 

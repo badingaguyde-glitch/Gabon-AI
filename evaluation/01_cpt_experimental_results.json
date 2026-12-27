@@ -1,0 +1,26 @@
+{
+  "experiment": "01_CPT_DAPT_Qwen2.5_7B_Gabon",
+  "date": "2026-12-22",
+  "base_model": "unsloth/Qwen2.5-7B-bnb-4bit",
+  "method": "RSLoRA (r=32, alpha=32, all 7 linear projections) + Sequence Packing (2048 tokens)",
+  "dataset": {
+    "train_docs": 1867,
+    "val_docs": 217,
+    "test_docs": 129,
+    "leakage_overlap": 0
+  },
+  "training_curve": [
+    {"step": 20, "training_loss": 1.207232, "validation_loss": 1.221382, "validation_perplexity": 3.3919},
+    {"step": 40, "training_loss": 1.109446, "validation_loss": 1.171711, "validation_perplexity": 3.2275},
+    {"step": 60, "training_loss": 0.978543, "validation_loss": 1.123511, "validation_perplexity": 3.0756},
+    {"step": 80, "training_loss": 1.055823, "validation_loss": 1.103374, "validation_perplexity": 3.0143},
+    {"step": 100, "training_loss": 1.063521, "validation_loss": 1.098864, "validation_perplexity": 3.0008},
+    {"step": 102, "training_loss": 1.063521, "validation_loss": 1.098848, "validation_perplexity": 3.0007}
+  ],
+  "isolated_test_set_evaluation": {
+    "perplexity_before_cpt": 5.5071,
+    "perplexity_after_cpt": 4.1551,
+    "absolute_reduction": 1.3520,
+    "relative_reduction_percent": 24.55
+  }
+}

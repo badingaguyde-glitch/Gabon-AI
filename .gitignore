@@ -42,6 +42,19 @@ data/Données-scientifiques/Gabon_species.pdf
 *.zip
 *.7z
 
-# OS generated files
+# Trained model weights, checkpoints & WandB local logs
+models/
+checkpoints/
+wandb/
+*.gguf
+*.safetensors
+*.bin
+
+# Local persistent vector database & generated lexical index
+rag/chroma_db/
+rag/bm25_index.json
+
+# OS generated files & temporary browser test snapshots
 .DS_Store
 Thumbs.db
+.playwright-cli/

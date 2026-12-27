@@ -1,0 +1,66 @@
+{
+  "project": "GabonLLM",
+  "version": "1.2-base-eos-balanced",
+  "random_seed": 42,
+  "leakage_audit": {
+    "cpt_entity_parity_with_v1.1": "100% IDENTICAL",
+    "cpt_train_test_overlap": 0,
+    "sft_train_test_overlap": 0,
+    "cross_cpt_train_sft_test_overlap": 0,
+    "cross_sft_train_cpt_test_overlap": 0,
+    "empty_taxonomy_check": "PASSED (0 empty order/family fields)"
+  },
+  "cpt_summary": {
+    "train_docs": 1867,
+    "val_docs": 217,
+    "test_docs": 129,
+    "total_docs": 2213,
+    "total_estimated_tokens": 1483699
+  },
+  "sft_summary": {
+    "train_examples": 4000,
+    "val_examples": 243,
+    "test_examples": 251,
+    "total_examples": 4494,
+    "by_language": {
+      "fr": 3745,
+      "tr": 294,
+      "en": 286,
+      "fr-tr": 99,
+      "fr-en": 70
+    },
+    "train_refusal_by_language": {
+      "tr": 112,
+      "fr": 112,
+      "en": 104
+    },
+    "by_task_type": {
+      "valeur_indicateur": 780,
+      "attribution_juridique": 680,
+      "analyse_article_loi": 660,
+      "bilgi_yetersizligi": 349,
+      "explication_synthese": 300,
+      "analyse_tendance": 280,
+      "profil_biodiversite": 273,
+      "situation_recente": 220,
+      "definition_concept": 220,
+      "qa_multilingue_tr": 175,
+      "qa_multilingue_en": 175,
+      "traduction_domaine": 169,
+      "taxonomie_espece": 155,
+      "contexte_reglementaire": 13,
+      "structure_legale": 13,
+      "description_donnees": 11,
+      "variables_metriques": 11,
+      "methodologie_enquete": 10
+    }
+  },
+  "files_sha256": {
+    "cpt_train.jsonl": "84d83b703a6f8fd16e3587d48c3df5297fe0ea3337858dc221ca9b93cb55a3d7",
+    "cpt_val.jsonl": "257e7d862ff1ae83aed0146adc51c2ac256574dea501be1c3cdc9aa061a2dcc3",
+    "cpt_test.jsonl": "dda3e06eefc159a6820eb08a577d7c746f2ce85b3aa451e77814551d3b8e1931",
+    "sft_train.jsonl": "ddaf8f187dc4c905266b330696d0df8169fe731526eb585723abd34b3063ea61",
+    "sft_val.jsonl": "19f82fd2d57efd9760765f1b8d539be87de81d0be5c703ca9f7a164a7d2a6585",
+    "sft_test.jsonl": "02eb95aabdd2b723041c09151344ddf8e013550a510f75c1fdaf563d2e4cdfc2"
+  }
+}

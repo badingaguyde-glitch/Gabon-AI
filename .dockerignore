@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.git/
+.venv/
+venv/
+.playwright-cli/
+data/
+datasets/
+Histoire/
+training/
+notebooks/
+*.pdf
+*.zip
+*.gguf

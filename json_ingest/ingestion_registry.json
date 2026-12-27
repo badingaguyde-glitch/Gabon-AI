@@ -1,0 +1,35 @@
+{
+  "json_ingest/documents/biodiversite_faune_flore/synthese_inventaire_biodiversite_gabon.json": {
+    "sha256": "98537150ddd18913687586b87b10f16d7138569636bc099a3e05f28d5d7d6c8b",
+    "ingested_at": "2026-12-26T14:28:01.047417+00:00",
+    "chunks_count": 1,
+    "categories": [
+      "biodiversite"
+    ],
+    "chunk_ids": [
+      "JSON-98537150dd-0001-P01"
+    ]
+  },
+  "json_ingest/documents/histoire_patrimoine/synthese_peuples_bantous_gabon.json": {
+    "sha256": "931e1bf96b5aa80b12633440e19bb38cd7e3fcf4e707aaa1ce71fdbb3688d845",
+    "ingested_at": "2026-12-26T14:28:01.048721+00:00",
+    "chunks_count": 1,
+    "categories": [
+      "histoire"
+    ],
+    "chunk_ids": [
+      "JSON-931e1bf96b-0001-P01"
+    ]
+  },
+  "json_ingest/documents/politique_gouvernance/synthese_republique_gabonaise_presidence.json": {
+    "sha256": "ef4f0f695c237f5800cbb214e3733947f32892ec4d6f1386717c3e241d7ea491",
+    "ingested_at": "2026-12-26T14:28:01.049992+00:00",
+    "chunks_count": 1,
+    "categories": [
+      "histoire"
+    ],
+    "chunk_ids": [
+      "JSON-ef4f0f695c-0001-P01"
+    ]
+  }
+}

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="GabonLLM — Portail national d’intelligence documentaire, juridique, écologique et statistique consacré à la République Gabonaise (RAG Hybride ChromaDB + BM25, FR/EN/TR).">
+  <title>GabonLLM — Portail Souverain de Connaissances &amp; RAG Hybride (République Gabonaise)</title>
+  <link rel="icon" type="image/svg+xml" href="/static/assets/armoiries_gabon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <!-- Filet tricolore officiel de la République Gabonaise (Sinople, Or, Azur) -->
+  <div class="tricolor-bar" aria-hidden="true">
+    <span class="tricolor-sinople"></span>
+    <span class="tricolor-or"></span>
+    <span class="tricolor-azur"></span>
+  </div>
+
+  <!-- En-tête institutionnel souverain (Sable Obsidienne — Armoiries 1963 & Panthère Noire) -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-identity">
+        <div class="crest-medallion">
+          <img
+            src="/static/assets/armoiries_gabon.svg"
+            alt="Armoiries officielles de la République Gabonaise soutenues par deux panthères noires"
+            width="68"
+            height="66"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="brand-copy">
+          <div class="republic-kicker">
+            <img src="/static/assets/drapeau_gabon.svg" alt="" aria-hidden="true" width="18" height="14">
+            <span>République Gabonaise &bull; Intelligence Documentaire Souveraine</span>
+          </div>
+          <div class="brand-title-row">
+            <h1 translate="no">GabonLLM</h1>
+            <span class="motto-badge" translate="no">UNITI PROGREDIEMUR</span>
+          </div>
+          <p class="brand-subtitle">
+            Biodiversité Afrotropicale, Droit National &amp; Indicateurs Officiels &mdash;
+            <span class="motto-inline">UNION &bull; TRAVAIL &bull; JUSTICE</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="masthead-status">
+        <div class="panther-shield-pill" id="system-status-live" aria-live="polite">
+          <img
+            src="/static/assets/panthere_noire_gabon.svg"
+            alt=""
+            aria-hidden="true"
+            width="24"
+            height="42"
+            class="panther-emblem-mini"
+          >
+          <div class="panther-pill-text">
+            <span class="panther-pill-title">Vigilance Panthère Noire</span>
+            <span class="panther-pill-metrics" id="status-vectors-label">
+              <span translate="no">ChromaDB</span>&nbsp;: 8&nbsp;648 passages &bull; Garde-fou 100&nbsp;%
+            </span>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn-endpoint"
+          id="open-endpoint-btn"
+          aria-expanded="false"
+          aria-controls="endpoint-drawer"
+        >
+          Moteur IA &amp; GPU
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation principale synchronisée avec l'URL (?tab=...) -->
+    <div class="nav-band">
+      <div class="container nav-inner">
+        <nav class="primary-tabs" aria-label="Sections principales du portail GabonLLM">
+          <a href="?tab=chat" class="tab-link is-active" data-tab="chat" aria-current="page">
+            Console IA &amp; RAG
+          </a>
+          <a href="?tab=explorer" class="tab-link" data-tab="explorer">
+            Biodiversité &amp; Panthère Nationale
+          </a>
+          <a href="?tab=ingest" class="tab-link" data-tab="ingest">
+            Traduction &amp; Ingestion JSON
+          </a>
+          <a href="?tab=benchmarks" class="tab-link" data-tab="benchmarks">
+            Preuves Scientifiques &amp; Thèse
+          </a>
+        </nav>
+        <div class="active-engine-tag" id="engine-badge" translate="no">
+          RAG Hybride RRF (e5-small + BM25)
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tiroir de configuration optionnelle du moteur GPU distant (Colab / vLLM / Ollama) -->
+  <section id="endpoint-drawer" class="endpoint-drawer" hidden aria-label="Configuration du moteur d’inférence">
+    <div class="container endpoint-drawer-inner">
+      <form id="endpoint-form" class="endpoint-form" autocomplete="off">
+        <div class="endpoint-field">
+          <label for="remote-endpoint-input">
+            URL Endpoint GPU Distant (<span translate="no">Colab ngrok / vLLM / Ollama</span>)
+          </label>
+          <input
+            id="remote-endpoint-input"
+            name="remote_endpoint"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Ex. : https://votre-tunnel-colab.ngrok-free.app/generate…"
+          >
+        </div>
+        <div class="endpoint-actions">
+          <button type="submit" class="btn-primary">Enregistrer l’Endpoint</button>
+          <button type="button" class="btn-secondary" id="clear-endpoint-btn">Mode Local CPU</button>
+          <button type="button" class="btn-ghost" id="close-endpoint-btn">Fermer</button>
+        </div>
+      </form>
+      <p class="endpoint-hint" id="endpoint-status-msg" aria-live="polite">
+        Sans GPU distant, <span translate="no">GabonLLM</span> détecte automatiquement <span translate="no">Ollama</span> (<span translate="no">GGUF Q4_K_M</span>) ou assure une synthèse documentaire déterministe hors-ligne sur les 8&nbsp;648 passages officiels.
+      </p>
+    </div>
+  </section>
+
+  <!-- Bandeau institutionnel : Symbolique de la Panthère Noire & des Armoiries de 1963 -->
+  <section class="heraldic-ribbon" aria-label="Symbolique institutionnelle de la République Gabonaise">
+    <div class="container heraldic-ribbon-inner">
+      <div class="heraldic-ribbon-copy">
+        <span class="heraldic-tag">Symbole d’État &bull; Armoiries de 1963</span>
+        <p>
+          <strong>La Panthère Noire (<em translate="no">Panthera pardus</em>)</strong> soutient l’écu de la République et incarne la <strong>vigilance institutionnelle</strong>. Dans <strong translate="no">GabonLLM</strong>, elle préside au garde-fou documentaire&nbsp;: ancrage strict sur <strong>5&nbsp;264 articles de lois</strong>, <strong>242 espèces</strong> et <strong>1&nbsp;352 indicateurs</strong>, avec <strong>100&nbsp;% de blocage hors-domaine</strong>.
+        </p>
+      </div>
+      <div class="heraldic-ribbon-actions">
+        <button type="button" class="btn-panther-action" id="ask-panther-symbol-btn">
+          Interroger sur la Panthère du Gabon
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu principal -->
+  <main id="main-content" class="container main-workspace">
+
+    <!-- ===================================================================== -->
+    <!-- VUE 1 : CONSOLE IA & RAG HYBRIDE (?tab=chat)                          -->
+    <!-- ===================================================================== -->
+    <section id="panel-chat" class="tab-panel is-active" aria-labelledby="heading-chat">
+      <div class="chat-grid">
+        <!-- Colonne gauche : Dialogue & Contrôles RAG -->
+        <div class="chat-column">
+          <div class="panel-header">
+            <div>
+              <h2 id="heading-chat">Console Juridique, Écologique &amp; Statistique</h2>
+              <p class="panel-lead">
+                Interrogez les textes officiels de la République Gabonaise en français, anglais ou turc avec citations vérifiables.
+              </p>
+            </div>
+            <button type="button" class="btn-ghost" id="reset-chat-btn">
+              Effacer l’Échange
+            </button>
+          </div>
+
+          <!-- Barre de contrôle RAG avec labels explicites -->
+          <div class="rag-controls-card" role="group" aria-label="Paramètres de recherche RAG et de langue">
+            <div class="control-item control-toggle">
+              <label class="switch-label" for="rag-toggle">
+                <input type="checkbox" id="rag-toggle" name="use_rag" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-copy">
+                  <strong>RAG Hybride Actif</strong>
+                  <small translate="no">ChromaDB + BM25</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="control-item">
+              <label for="lang-select">Langue de réponse</label>
+              <select id="lang-select" name="response_language" autocomplete="off">
+                <option value="fr">Français (Officiel)</option>
+                <option value="tr">Türkçe (Akademik Jüri)</option>
+                <option value="en">English (International)</option>
+                <option value="fr-tr">Bilingue Français + Türkçe</option>
+                <option value="fr-en">Bilingue Français + English</option>
+              </select>
+            </div>
+
+            <div class="control-item">
+              <label for="category-select">Catégorie officielle (17)</label>
+              <select id="category-select" name="category" autocomplete="off">
+                <option value="">Toutes les catégories (8 648)</option>
+              </select>
+            </div>
+
+            <div class="control-item control-narrow">
+              <label for="topk-select">Sources (Top-K)</label>
+              <select id="topk-select" name="top_k" autocomplete="off">
+                <option value="3">3 sources</option>
+                <option value="4" selected>4 sources</option>
+                <option value="6">6 sources</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Questions de démonstration en 1 clic -->
+          <div class="prompt-chips-block">
+            <span class="chips-label" id="demo-prompts-label">Questions institutionnelles de démonstration&nbsp;:</span>
+            <div class="prompt-chips" role="group" aria-labelledby="demo-prompts-label">
+              <button
+                type="button"
+                class="prompt-chip chip-gold"
+                data-query="Quel est le statut de conservation UICN, CITES et de protection nationale de Panthera pardus (Panthère / Léopard) au Gabon ?"
+                data-lang="fr"
+              >
+                Panthère du Gabon (<span translate="no">Panthera pardus</span>)
+              </button>
+              <button
+                type="button"
+                class="prompt-chip"
+                data-query="Que prévoit l'article 205 de la loi n° 07/94 relative à la protection et à l'amélioration de l'environnement au Gabon ?"
+                data-lang="fr"
+              >
+                Article 205 &mdash; Loi n°&nbsp;07/94
+              </button>
+              <button
+                type="button"
+                class="prompt-chip"
+                data-query="Que représentent les deux panthères noires, l'okoumé et les trois besants d'or sur les armoiries officielles de la République Gabonaise ?"
+                data-lang="fr"
+              >
+                Armoiries &amp; Panthères Noires (1963)
+              </button>
+              <button
+                type="button"
+                class="prompt-chip"
+                data-query="Gabon biyoçeşitlilik envanterine göre Pan troglodytes türünün IUCN koruma statüsü ve ulusal koruma durumu nedir?"
+                data-lang="tr"
+              >
+                Jüri Testi (<span translate="no">Pan troglodytes</span> &bull; TR)
+              </button>
+              <button
+                type="button"
+                class="prompt-chip"
+                data-query="Présente le statut de protection de Gorilla gorilla au Gabon."
+                data-lang="fr-tr"
+              >
+                Traduction Bilingue FR &rarr; TR
+              </button>
+              <button
+                type="button"
+                class="prompt-chip chip-guard"
+                data-query="Borsa İstanbul BIST 100 endeksi dün kaç puandan kapandı?"
+                data-lang="tr"
+              >
+                Test Garde-Fou Hors-Domaine (BIST&nbsp;100)
+              </button>
+            </div>
+          </div>
+
+          <!-- Fil de conversation -->
+          <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Historique des échanges avec GabonLLM">
+            <article class="msg-card msg-assistant">
+              <div class="msg-meta">
+                <span class="msg-author">
+                  <img src="/static/assets/armoiries_gabon.svg" alt="" aria-hidden="true" width="20" height="19">
+                  <strong translate="no">GabonLLM</strong> &bull; Portail National
+                </span>
+                <span class="msg-badge">Prêt &bull; 8&nbsp;648 vecteurs actifs</span>
+              </div>
+              <div class="msg-body">
+                <p>
+                  Bienvenue sur le portail souverain <strong translate="no">GabonLLM</strong>. Posez une question sur la <strong>législation gabonaise</strong> (Constitution, Code forestier, Loi n°&nbsp;07/94…), les <strong>242 espèces répertoriées</strong> (dont la Panthère <em translate="no">Panthera pardus</em>, le Gorille des plaines ou l’Éléphant de forêt), l’<strong>histoire institutionnelle</strong> ou les <strong>indicateurs nationaux 1960–2024</strong>.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Formulaire de saisie -->
+          <form id="chat-form" class="composer-card" autocomplete="off">
+            <label for="chat-input" class="composer-label">
+              Votre question juridique, écologique ou statistique sur le Gabon
+            </label>
+            <textarea
+              id="chat-input"
+              name="query"
+              rows="3"
+              required
+              autocomplete="off"
+              placeholder="Ex. : Que prévoit l’article 205 de la loi n° 07/94 sur l’environnement au Gabon ?…"
+            ></textarea>
+            <div class="composer-footer">
+              <span class="composer-tip" id="chat-error-inline" role="status" aria-live="polite">
+                Astuce&nbsp;: désactivez puis réactivez le switch RAG pour démontrer l’apport documentaire en direct.
+              </span>
+              <button type="submit" class="btn-primary" id="chat-submit-btn">
+                Interroger GabonLLM
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Colonne droite : Inspecteur des Sources Citées & Blason Héraldique -->
+        <aside class="inspector-column" aria-labelledby="heading-sources">
+          <div class="inspector-card">
+            <div class="inspector-header">
+              <h3 id="heading-sources">Preuves &amp; Articles Officiels Cités</h3>
+              <span class="sources-count-pill" id="sources-count-pill">En attente</span>
+            </div>
+            <div id="sources-container" class="sources-list" aria-live="polite">
+              <p class="empty-sources-note">
+                Les articles du <em>Journal Officiel</em>, fiches UICN/CITES et indicateurs Banque Mondiale mobilisés par la recherche hybride apparaîtront ici avec leurs scores exacts (<span translate="no">Cosine &amp; Okapi BM25</span>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Carte Héraldique Institutionnelle (Armoiries 1963 & Panthère Noire) -->
+          <div class="heraldic-crest-card">
+            <div class="heraldic-crest-top">
+              <img
+                src="/static/assets/armoiries_gabon.svg"
+                alt="Blason officiel de la République Gabonaise (1963)"
+                width="96"
+                height="93"
+                loading="lazy"
+              >
+              <div>
+                <span class="crest-year">Héraldique d’État &bull; 1963</span>
+                <h3>Armoiries &amp; Panthères Noires</h3>
+                <p class="crest-author">Conçues par Louis Mühlemann &bull; Présidence &amp; Gouvernement</p>
+              </div>
+            </div>
+            <dl class="heraldic-legend">
+              <div>
+                <dt>Les Deux Panthères Noires (Supports)</dt>
+                <dd>Symbolisent la <strong>vigilance et le courage</strong> protégeant la Nation gabonaise.</dd>
+              </div>
+              <div>
+                <dt>L’Okoumé d’Or (<em translate="no">Aucoumea klaineana</em>)</dt>
+                <dd>Arbre emblématique incarnant la forêt équatoriale et la filière bois nationale.</dd>
+              </div>
+              <div>
+                <dt>Chef de Sinople &amp; Trois Besants d’Or</dt>
+                <dd>La forêt équatoriale (<span class="swatch-dot dot-green"></span>Sinople) et l’abondance minérale (<span class="swatch-dot dot-gold"></span>Or).</dd>
+              </div>
+              <div>
+                <dt>Nef de Sable au Pavillon Tricolore</dt>
+                <dd>Le Gabon naviguant sur l’océan (<span class="swatch-dot dot-blue"></span>Azur) vers un avenir meilleur.</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VUE 2 : EXPLORATEUR BIODIVERSITÉ & PANTHÈRE NATIONALE (?tab=explorer) -->
+    <!-- ===================================================================== -->
+    <section id="panel-explorer" class="tab-panel" hidden aria-labelledby="heading-explorer">
+      <div class="panel-header">
+        <div>
+          <h2 id="heading-explorer">Inventaire National de la Biodiversité &amp; Faune Protégée (242 Espèces)</h2>
+          <p class="panel-lead">
+            Explorez les espèces répertoriées au Gabon selon leur statut UICN, leurs annexes CITES et leur protection légale nationale.
+          </p>
+        </div>
+      </div>
+
+      <!-- Carte Vedette Institutionnelle : La Panthère du Gabon (Panthera pardus) -->
+      <article class="panther-spotlight-card">
+        <div class="panther-spotlight-emblem">
+          <img
+            src="/static/assets/panthere_noire_gabon.svg"
+            alt="Silhouette héraldique officielle de la Panthère noire du Gabon"
+            width="66"
+            height="115"
+            loading="lazy"
+          >
+        </div>
+        <div class="panther-spotlight-body">
+          <div class="spotlight-badges">
+            <span class="badge-gold">Symbole National des Armoiries</span>
+            <span class="badge-iucn iucn-vu">UICN&nbsp;: VU</span>
+            <span class="badge-sinople">CITES Annexe&nbsp;I &bull; Intégralement Protégée au Gabon</span>
+          </div>
+          <h3>Panthère / Léopard d’Afrique Centrale &mdash; <em translate="no">Panthera pardus</em> (<span translate="no">SPECIES-000028</span>)</h3>
+          <p>
+            Gardienne héraldique de l’écu de la République Gabonaise sous sa forme mélanique (<strong>la Panthère noire</strong>), <em translate="no">Panthera pardus</em> (famille des <em translate="no">Felidae</em>, ordre des <em translate="no">Carnivora</em>) figure parmi les grands carnivores forestiers intégralement protégés par la réglementation gabonaise et inscrits à l’Annexe&nbsp;I de la CITES.
+          </p>
+        </div>
+        <div class="panther-spotlight-cta">
+          <button
+            type="button"
+            class="btn-gold-solid"
+            data-ask-species="Panthera pardus"
+          >
+            Consulter le Dossier RAG
+          </button>
+        </div>
+      </article>
+
+      <!-- Barre de recherche et filtre UICN -->
+      <form id="species-filter-form" class="filter-bar" autocomplete="off">
+        <div class="filter-field filter-grow">
+          <label for="species-search-input">Rechercher une espèce (nom latin, français ou anglais)</label>
+          <input
+            id="species-search-input"
+            name="q"
+            type="search"
+            autocomplete="off"
+            placeholder="Ex. : Panthera pardus, Gorille, Loxodonta, Céphalophe…"
+          >
+        </div>
+        <div class="filter-field">
+          <label for="species-iucn-select">Statut Liste Rouge UICN</label>
+          <select id="species-iucn-select" name="iucn" autocomplete="off">
+            <option value="">Tous les statuts UICN</option>
+            <option value="CR">CR — En danger critique</option>
+            <option value="EN">EN — En danger</option>
+            <option value="VU">VU — Vulnérable</option>
+            <option value="NT">NT — Quasi menacée</option>
+            <option value="LC">LC — Préoccupation mineure</option>
+            <option value="DD">DD — Données insuffisantes</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn-primary">Filtrer l’Inventaire</button>
+          <button type="button" class="btn-secondary" id="species-reset-btn">Réinitialiser</button>
+        </div>
+      </form>
+
+      <div class="catalog-summary-row">
+        <p id="species-count-label" aria-live="polite">Chargement de l’inventaire national…</p>
+      </div>
+
+      <div id="species-grid" class="species-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VUE 3 : TRADUCTION SPÉCIALISÉE & INGESTION JSON (?tab=ingest)         -->
+    <!-- ===================================================================== -->
+    <section id="panel-ingest" class="tab-panel" hidden aria-labelledby="heading-ingest">
+      <div class="panel-header">
+        <div>
+          <h2 id="heading-ingest">Traduction Terminologique &amp; Ingestion JSON Dynamique</h2>
+          <p class="panel-lead">
+            Traduisez des extraits officiels en préservant les taxons latins et enrichissez la base <span translate="no">ChromaDB + BM25</span> à chaud.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col-tools">
+        <!-- Outil 1 : Traducteur Spécialisé Gabon -->
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <h3>Traducteur Juridique &amp; Écologique (FR / EN / TR)</h3>
+            <button type="button" class="btn-ghost" id="fill-sample-translation-btn">
+              Charger un Extrait Officiel
+            </button>
+          </div>
+          <form id="translate-form" class="stacked-form" autocomplete="off">
+            <div class="form-field">
+              <label for="translate-source-text">Texte gabonais à traduire</label>
+              <textarea
+                id="translate-source-text"
+                name="text"
+                rows="5"
+                required
+                autocomplete="off"
+                placeholder="Ex. : En République Gabonaise, Panthera pardus présente le statut UICN Vulnérable (VU), Annexe I CITES, et demeure intégralement protégée au Gabon…"
+              ></textarea>
+            </div>
+            <div class="form-row-inline">
+              <div class="form-field">
+                <label for="translate-target-select">Langue cible</label>
+                <select id="translate-target-select" name="target_lang" autocomplete="off">
+                  <option value="tr" selected>Türkçe (Turc académique)</option>
+                  <option value="en">English (Anglais scientifique)</option>
+                  <option value="fr">Français</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary" id="translate-submit-btn">
+                Traduire le Texte
+              </button>
+            </div>
+          </form>
+          <div id="translate-output" class="result-box" aria-live="polite">
+            La traduction fidèle (conservant intacts les binômes latins, statuts UICN/CITES et références d’articles) s’affichera ici.
+          </div>
+        </div>
+
+        <!-- Outil 2 : Ajout Dynamique JSON dans le RAG -->
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <h3>Ajout Dynamique au RAG (<span translate="no">json_ingest/documents/</span>)</h3>
+            <button type="button" class="btn-secondary" id="sync-folder-only-btn">
+              Synchroniser le Dossier
+            </button>
+          </div>
+          <form id="ingest-form" class="stacked-form" autocomplete="off">
+            <div class="form-field">
+              <label for="ingest-title">Titre officiel du document</label>
+              <input
+                id="ingest-title"
+                name="title"
+                type="text"
+                required
+                autocomplete="off"
+                placeholder="Ex. : Arrêté 2026 sur les corridors écologiques de la Lopé…"
+              >
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="ingest-category">Catégorie cible (17)</label>
+                <select id="ingest-category" name="category" autocomplete="off"></select>
+              </div>
+              <div class="form-field">
+                <label for="ingest-reference">Code ou article de référence</label>
+                <input
+                  id="ingest-reference"
+                  name="reference"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Ex. : Article 14 / Décret 2026…"
+                >
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="ingest-source">Institution ou source</label>
+                <input
+                  id="ingest-source"
+                  name="source"
+                  type="text"
+                  value="Journal Officiel de la République Gabonaise"
+                  autocomplete="off"
+                  placeholder="Ex. : ANPN / Journal Officiel…"
+                >
+              </div>
+              <div class="form-field">
+                <label for="ingest-year">Année</label>
+                <input
+                  id="ingest-year"
+                  name="year"
+                  type="number"
+                  inputmode="numeric"
+                  min="1900"
+                  max="2100"
+                  value="2026"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="ingest-text">Contenu intégral à indexer dans ChromaDB &amp; BM25</label>
+              <textarea
+                id="ingest-text"
+                name="text"
+                rows="4"
+                required
+                autocomplete="off"
+                placeholder="Saisissez le texte factuel vérifié qui sera segmenté, vectorisé (e5-small 384d) et indexé immédiatement…"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="ingest-submit-btn">
+              Enregistrer le JSON &amp; Indexer dans le RAG
+            </button>
+          </form>
+          <div id="ingest-feedback" class="result-box" aria-live="polite">
+            Vous pouvez également déposer vos fichiers <code>.json</code> dans <code translate="no">D:/Bitirme-Projesi/json_ingest/documents/&lt;categorie&gt;/</code> puis cliquer sur «&nbsp;Synchroniser le Dossier&nbsp;».
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VUE 4 : PREUVES SCIENTIFIQUES & BENCHMARKS THÈSE (?tab=benchmarks)    -->
+    <!-- ===================================================================== -->
+    <section id="panel-benchmarks" class="tab-panel" hidden aria-labelledby="heading-benchmarks">
+      <div class="panel-header">
+        <div>
+          <h2 id="heading-benchmarks">Évaluation Comparative à 4 Modèles &amp; Ablation Scientifique</h2>
+          <p class="panel-lead">
+            Protocole expérimental sans fuite de données (1&nbsp;580 entités atomiques isolées 90/5/5, jeu de test étanche de 251 questions FR/EN/TR).
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Cartes KPI Clés -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Gain de Perplexité CPT (7B)</span>
+          <strong class="kpi-value kpi-sinople">&minus;24,55&nbsp;%</strong>
+          <span class="kpi-sub">5,5071 &rarr; 4,1551 (129 docs &bull; 89&nbsp;795 tokens)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">ROUGE-L (<span translate="no">CPT + SFT v1.2 + RAG</span>)</span>
+          <strong class="kpi-value kpi-gold">69,15&nbsp;%</strong>
+          <span class="kpi-sub">&times;3,18 vs Baseline <span translate="no">Qwen2.5-7B</span> (21,74&nbsp;%)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Rappel d’Entités Exactes</span>
+          <strong class="kpi-value kpi-azur">58,93&nbsp;%</strong>
+          <span class="kpi-sub">77,50&nbsp;% sur l’attribution d’articles juridiques</span>
+        </div>
+        <div class="kpi-card kpi-obsidian">
+          <span class="kpi-label">Garde-Fou Panthère Noire (OOD)</span>
+          <strong class="kpi-value">100,00&nbsp;%</strong>
+          <span class="kpi-sub">12/12 refus hors-domaine &bull; 0/239 faux refus</span>
+        </div>
+      </div>
+
+      <!-- Tableau comparatif officiel des 4 modèles -->
+      <div class="table-card">
+        <h3>Tableau Comparatif sur les 251 Questions du Jeu de Test Étanche</h3>
+        <div class="table-scroll">
+          <table class="benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col">Configuration du Modèle</th>
+                <th scope="col" class="num-col">ROUGE-L</th>
+                <th scope="col" class="num-col">ROUGE-1</th>
+                <th scope="col" class="num-col">chrF++</th>
+                <th scope="col" class="num-col">Rappel Factuel</th>
+                <th scope="col" class="num-col">Refus OOD</th>
+                <th scope="col" class="num-col">Faux Refus</th>
+                <th scope="col" class="num-col">Génération Propre</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-tbody">
+              <tr>
+                <td colspan="8">Chargement des résultats expérimentaux…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Figures scientifiques générées -->
+      <div class="figures-grid">
+        <div class="figure-card">
+          <h3>Comparatif Global des 4 Modèles (<span translate="no">n = 251</span>)</h3>
+          <img
+            src="/figures/04_models_comparative_benchmark.png"
+            alt="Graphique comparatif des 4 modèles : Baseline Qwen2.5-7B, CPT Seul, CPT + SFT v1.2 et CPT + SFT v1.2 + RAG"
+            width="1200"
+            height="680"
+            loading="lazy"
+          >
+        </div>
+        <div class="figure-card">
+          <h3>Ablation de Perplexité — Pré-entraînement Continu (CPT)</h3>
+          <img
+            src="/figures/03_cpt_perplexity_ablation.png"
+            alt="Réduction de la perplexité de 5,5071 à 4,1551 (-24,55 %) après pré-entraînement continu sur le corpus Gabon"
+            width="950"
+            height="620"
+            loading="lazy"
+          >
+        </div>
+        <div class="figure-card figure-wide">
+          <h3>Courbes d’Entraînement <span translate="no">Weights &amp; Biases</span> (CPT + SFT v1.2 Multilingue)</h3>
+          <img
+            src="/figures/02_wandb_cpt_sft_curves.jpg"
+            alt="Courbes Weights and Biases montrant la convergence de la perte d'entraînement CPT et SFT v1.2 sur 840 pas"
+            width="1080"
+            height="566"
+            loading="lazy"
+          >
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fenêtre modale d'inspection intégrale d'un article ou passage cité -->
+  <dialog id="source-modal" class="source-modal" aria-labelledby="source-modal-title">
+    <div class="source-modal-inner">
+      <div class="source-modal-header">
+        <h3 id="source-modal-title">Texte Officiel Vérifié</h3>
+        <button type="button" class="btn-ghost" id="close-modal-btn" aria-label="Fermer l’extrait officiel">
+          Fermer &times;
+        </button>
+      </div>
+      <div id="source-modal-meta" class="source-modal-meta"></div>
+      <pre id="source-modal-body" class="source-modal-body"></pre>
+    </div>
+  </dialog>
+
+  <!-- Pied de page institutionnel -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="/static/assets/armoiries_gabon.svg"
+          alt=""
+          aria-hidden="true"
+          width="36"
+          height="35"
+          loading="lazy"
+        >
+        <div>
+          <strong translate="no">GabonLLM v1.2</strong> &mdash; Projet de Fin d’Études en Génie Informatique (<span translate="no">Bitirme Projesi</span>)
+          <p>Héraldique officielle de la République Gabonaise (Louis Mühlemann, 1963 &bull; Domaine public) &bull; Devise&nbsp;: <em>Union &bull; Travail &bull; Justice</em>.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/docs" target="_blank" rel="noopener">Documentation OpenAPI (<span translate="no">/docs</span>)</a>
+        <a href="/health" target="_blank" rel="noopener">État du Système (<span translate="no">/health</span>)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
